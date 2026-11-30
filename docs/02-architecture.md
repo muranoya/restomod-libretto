@@ -13,9 +13,10 @@ flowchart LR
     subgraph BASE[本体 Base]
         subgraph PWR[電源基板（自作）]
             USBC[USB-C レセプタクル<br/>PD 入力]
-            PD[PD コントローラ<br/>TPS25750 等]
-            CHG[NVDC 充電 IC<br/>BQ25798 等 2S]
-            GAUGE[燃料計<br/>BQ34Z100-R2 等]
+            PD[PD シンク<br/>STUSB4500]
+            CHG[NVDC 充電 IC<br/>BQ25798 2S]
+            GAUGE[燃料計<br/>BQ34Z100-R2]
+            EC[EC<br/>RP2040]
             BUCK1[5V 6A Buck<br/>→ CMX2]
             BUCK2[5V 3A Buck<br/>→ 表示系]
         end
@@ -39,6 +40,9 @@ flowchart LR
     BUCK1 -- 5V GPIO pin2/6 --> CMX2
     BUCK2 -- 5V --> EDPB
     GAUGE -- I2C --> CMX2
+    EC -- I2C --> CHG & PD
+    EC -- EN --> BUCK1 & BUCK2
+    EC -- 内部 USB2 / PWRBTN --> CMX2
     CMX2 --- SSD
     CMX2 --- USBA
     CMX2 -- 20pin FPC --> HDMIB -- HDMI --> EDPB -- eDP 30pin --> LCD
