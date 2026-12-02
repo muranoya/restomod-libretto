@@ -226,7 +226,7 @@ stateDiagram-v2
 
 | 段階 | 内容 | 使う物 |
 |------|------|--------|
-| V-01 | PD 交渉の確認（5/15/20 V への切り替え、NVM 書き込み） | STUSB4500 評価ボード（SparkFun Power Delivery Board 等）＋ Pico |
+| V-01 | PD 交渉の確認（5/15/20 V への切り替え、NVM 書き込み） | STUSB4500 評価ボード（SparkFun Power Delivery Board 等）＋ Pico。**省略可**: 省略する場合は V-02 以降の VBUS を安定化電源で与え、V-01 は Rev A 基板で行う |
 | V-02 | 2S 充電、NVDC 動作、ウォッチドッグ、Ship モード | TI BQ25798 評価ボード（EVM）＋ Pico ＋ 2S パック（BMS 付き）。ホビー用充電器を使わないため、組んだパックの初回充電もここで行う（EVM を使わない場合は安定化電源の CC/CV で行う） |
 | V-03 | 実負荷試験（CM5 + CMX2 + 変換基板 + パネル） | V-02 の構成 ＋ 市販の 5 V 降圧モジュール |
 | V-04 | EC ファームウェアの状態機械（電源ボタン、halt 検出、強制 OFF） | Pico ＋ 上記 |

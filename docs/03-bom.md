@@ -67,7 +67,7 @@
 
 | # | 部品 | 型番・例 | 数量 | 状態 | 備考 |
 |---|------|----------|------|------|------|
-| PT-1 | PD シンク評価ボード | STUSB4500 搭載ボード（SparkFun Power Delivery Board 等） | 1 | 候補 | V-01 |
+| PT-1 | PD シンク評価ボード | STUSB4500 搭載ボード（SparkFun Power Delivery Board 等） | 1 | 省略可 | V-01。STUSB4500 は単体で動作しリスクが低い。充電試験の VBUS は安定化電源で代用でき、PD 交渉・NVM 書き込みは Rev A 基板と PD 電力計で確認してもよい |
 | PT-2 | 充電 IC 評価ボード | TI BQ25798 評価ボード（EVM） | 1 | 候補 | V-02。型番と在庫は TI のサイトで確認する |
 | PT-3 | EC の代用 | Raspberry Pi Pico | 2 | 候補 | EC 用とキーボード解析用 |
 | PT-4 | 2S BMS（バランス付き） | 2S 8 A〜10 A 保護基板 | 1 | 候補 | Rev A の P-11 と同じものを使う |
