@@ -38,8 +38,8 @@ CAP_R = 27.0  # 右の端キャップの長さ
 LID_H = 10.0  # 液晶側の厚さ（縁）
 LID_CROWN = 1.0  # 天板中央の盛り上がり
 LID_SEAM = 28.3  # 天板の分割線の位置（左右の端から）
-GRIP_L = 39.6  # 液晶側の手前の面にある、開けるときの滑り止めの長さ（中央）
-GRIP_T = 1.0  # 滑り止めの突き出し
+GRIP_L = 39.6  # 液晶側の手前の面にある、開けるときの滑り止めのリブの長さ（中央）
+GRIP_T = 1.0  # 滑り止めのリブの突き出し
 
 # ---------------------------------------------------------------- 推定値（写真からの推定。実測で置き換える）
 LID_GAP = 0.4  # 閉じたときの本体と液晶側の隙間（全高 34 mm のカタログ値から逆算）
@@ -51,8 +51,9 @@ HINGE_FRONT_R = 5.0  # 端キャップの液晶側・上側の角の R（液晶�
 HINGE_CLEARANCE = 0.5  # 液晶側の回転と端キャップの間に最低限空けたい隙間
 SEAM_W = 0.5  # 分割線の溝の幅
 SEAM_DEPTH = 0.3  # 分割線の溝の深さ
-GRIP_H = 5.0  # 滑り止めの高さ（液晶側の厚さの中央に置く）
-GRIP_R = 0.5  # 滑り止めの角の R
+GRIP_RIB_W = 1.0  # 滑り止めのリブ 1 本の太さ（2 本を液晶側の厚さの中央に置く）
+GRIP_RIB_GAP = 1.5  # 滑り止めの 2 本のリブの間隔（リブの間の隙間）
+GRIP_RIB_R = 0.3  # 滑り止めのリブの先端の稜線の R
 HINGE_OPEN_MAX = 180  # 干渉を確かめる開き角の上限（度）
 
 # ---------------------------------------------------------------- 導出値
@@ -154,22 +155,20 @@ def make_lid() -> cq.Workplane:
     web = box(BARREL_X0, LID_Y1 - 1, HINGE_AXIS_Z - barrel_r, BARREL_X1, HINGE_AXIS_Y, HINGE_AXIS_Z + barrel_r)
     lid = lid.union(barrel).union(web)
 
-    # 手前の面の滑り止め（開けるときに指を掛ける突起）
-    grip_z0 = LID_Z0 + (LID_H - GRIP_H) / 2
-    grip = (
-        box(
-            (W - GRIP_L) / 2,
-            LID_Y0 - GRIP_T,
-            grip_z0,
-            (W + GRIP_L) / 2,
-            LID_Y0 + 0.5,  # 手前の面に食い込ませて一体にする
-            grip_z0 + GRIP_H,
+    # 手前の面の滑り止め: 横向きの細いリブ 2 本（開けるときに指を掛ける）。正面から見て両端は丸い
+    z_mid = LID_Z0 + LID_H / 2
+    pitch = GRIP_RIB_W + GRIP_RIB_GAP
+    for z in (z_mid - pitch / 2, z_mid + pitch / 2):
+        rib = (
+            # XZ 平面の法線は -Y なので、押し出すと手前に突き出す。手前の面に 0.5 食い込ませて一体にする
+            cq.Workplane("XZ", origin=(W / 2, LID_Y0 + 0.5, z))
+            .slot2D(GRIP_L, GRIP_RIB_W)
+            .extrude(GRIP_T + 0.5)
+            .faces("<Y")
+            .edges()
+            .fillet(GRIP_RIB_R)
         )
-        .faces("<Y")
-        .edges()
-        .fillet(GRIP_R)
-    )
-    lid = lid.union(grip)
+        lid = lid.union(rib)
 
     # 天板の分割線（左右の端から LID_SEAM の位置）
     top = LID_Z0 + LID_H + LID_CROWN
