@@ -38,9 +38,7 @@
 | FR-16 | MAY | 有線 LAN | CMX2 の HDMI/LAN ドーター基板。必須ではないため原則非搭載 | — |
 
 > **注意: サスペンド（Suspend-to-RAM）について**
-> Raspberry Pi 5 / CM5 はサスペンドをサポートしていない（同じ BCM2712 とファームウェアを使うため、通常の Pi 5 も同様。
-> 2023 年末に計画が示されたが、本書の作成時点で正式サポートは確認できていない）。FR-12 の「省電力状態」は画面 OFF + CPU ガバナ制御による待機であり、
-> 一般的なノート PC のように数日間スリープ状態を維持することはできない（待機中も数 W 消費する見込み）。
+> Raspberry Pi 5 / CM5 はサスペンドをサポートしていない
 
 ## 3. 性能要求
 
@@ -51,7 +49,6 @@
 | PR-03 | MUST | メインメモリ | 16 GB（最低 8 GB） | Docker + VS Code + Chromium 同時使用でスワップ常用しない |
 | PR-04 | MUST | ストレージ容量 | 512 GB 以上 | — |
 | PR-05 | SHOULD | 持続性能 | 全コア負荷 10 分でサーマルスロットリングしない（または軽微） | `stress-ng` + `vcgencmd get_throttled` |
-| PR-06 | SHOULD | 表面温度 | キーボード面 45 ℃ 以下、底面 50 ℃ 以下 | 室温 25 ℃、全コア負荷 30 分 |
 | PR-07 | SHOULD | 充電時間 | 0 → 80 % を 2.5 時間以内（電源 OFF 時、45 W 以上の PD 充電器） | — |
 | PR-08 | MUST | 低出力充電器での動作 | 5 V/3 A（15 W）充電器でも低速充電または電源 OFF 時充電が可能 | — |
 | PR-09 | SHOULD | 電源 OFF 時の待機電力 | 0.05 W 以下（1 か月放置で残量 1 割減未満） | EEPROM `POWER_OFF_ON_HALT=1` 設定時 |
@@ -98,6 +95,4 @@ Pi 5 / CM5 はハードウェアデコーダが **HEVC（H.265）のみ**で、H
 | SW-01 | MUST | Raspberry Pi OS（64bit, Desktop）を NVMe から起動する |
 | SW-02 | MUST | Docker Engine（arm64）、Rust toolchain（aarch64）、VS Code（arm64）が動作する |
 | SW-03 | SHOULD | 16K ページカーネル非対応ソフトがある場合は、4K ページカーネル（`kernel=kernel8.img`）へ切り替える |
-| SW-04 | SHOULD | 高 DPI 対応（8.9" 1920×1200 ≒ 254 ppi → 175〜200 % スケーリング） |
 | SW-05 | MUST | キーボードファームウェアは QMK（RP2040 対応）等で書き換えできる |
-| SW-06 | SHOULD | zram スワップを有効にする |
