@@ -61,7 +61,7 @@
 | スライサー: Bambu Studio / OrcaSlicer / PrusaSlicer | 3D プリント |
 | KiCad 8 以降 | 基板設計（キーボード・電源・中継基板） |
 | TI Battery Management Studio（bqStudio） | BQ34Z100-R2 の化学特性 ID の設定・学習サイクル |
-| TI TPS25750 Application Customization Tool | PD コントローラの設定生成 |
+| STUSB4500 の NVM 書き込み（ST の STUSB4500 GUI、または SparkFun STUSB4500 Arduino ライブラリ） | PD シンクの PDO（5 / 15 / 20 V）設定 |
 | QMK Firmware / QMK Toolbox | RP2040 キーボードファームウェア |
 | Raspberry Pi Imager / rpiboot / rpi-eeprom-config | CM5 への OS 書き込みと EEPROM 設定 |
 | PulseView（sigrok） | ロジックアナライザ |
