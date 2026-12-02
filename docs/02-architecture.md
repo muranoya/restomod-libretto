@@ -23,7 +23,7 @@ flowchart LR
         PACK[バッテリーパック<br/>18650 2S3P<br/>保護IC+バランス+NTC+Fuse]
         CMX2[Bentoio CMX2<br/>+ CM5 16GB Wireless]
         SSD[M.2 2230/2242 NVMe]
-        HDMIB[HDMI/LAN ドーター<br/>または自作 FPC→HDMI 基板]
+        HDMIB[汎用 FPC HDMI キット<br/>Mini HDMI オス変換基板]
         DISPB[表示コントローラー<br/>VS-V56SP-V1 82x60 mm]
         KBD[RP2040 キーボード<br/>コントローラ（自作）]
         KEYS[キーボード<br/>（オリジナル流用 or 新規）]
