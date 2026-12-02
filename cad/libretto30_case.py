@@ -142,13 +142,17 @@ def make_lid() -> cq.Workplane:
     # 手前の上側の稜線（円弧と手前の面の境目）
     lid = lid.edges(cq.selectors.NearestToPointSelector((W / 2, LID_Y0, LID_Z0 + LID_H))).fillet(EDGE_R)
 
-    # 中央のヒンジの筒: 液晶側の奥の端から本体の奥の端まで（端キャップとの隙間 1.5 を埋める）
+    # 中央のヒンジの筒: ヒンジ軸を中心とする円筒。半径は軸から本体の上面までの距離から LID_GAP を引いた値にし、
+    # 回転しても本体の上面に潜り込まないようにする。液晶側の奥の端から軸までは同じ高さの板でつなぐ
+    barrel_r = HINGE_AXIS_Z - BASE_H - LID_GAP
     barrel = (
-        box(BARREL_X0, LID_Y1 - 1, LID_Z0, BARREL_X1, D, BASE_H + HINGE_H)
-        .edges(">Z and >Y")
-        .fillet(HINGE_TOP_R)
+        cq.Workplane("YZ", origin=(BARREL_X0, 0, 0))
+        .center(HINGE_AXIS_Y, HINGE_AXIS_Z)
+        .circle(barrel_r)
+        .extrude(BARREL_X1 - BARREL_X0)
     )
-    lid = lid.union(barrel)
+    web = box(BARREL_X0, LID_Y1 - 1, HINGE_AXIS_Z - barrel_r, BARREL_X1, HINGE_AXIS_Y, HINGE_AXIS_Z + barrel_r)
+    lid = lid.union(barrel).union(web)
 
     # 手前の面の滑り止め（開けるときに指を掛ける突起）
     grip_z0 = LID_Z0 + (LID_H - GRIP_H) / 2
