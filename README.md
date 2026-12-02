@@ -21,7 +21,7 @@
 | ファイル | 内容 |
 |----------|------|
 | [docs/01-requirements.md](docs/01-requirements.md) | 機能・性能要求（要求 ID・検証条件付き） |
-| [docs/02-architecture.md](docs/02-architecture.md) | システム構成・電源系統・電力収支・機構レイアウト |
+| [docs/02-architecture.md](docs/02-architecture.md) | システム構成・電源系統・電力収支 |
 | [docs/03-bom.md](docs/03-bom.md) | 部品表（BOM） |
 | [docs/04-tools.md](docs/04-tools.md) | 必要な道具・ソフトウェア |
 | [docs/05-risks-and-open-issues.md](docs/05-risks-and-open-issues.md) | リスク・未決事項・決定記録 |
