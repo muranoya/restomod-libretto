@@ -5,7 +5,7 @@
 ```mermaid
 flowchart LR
     subgraph LID[蓋 Lid]
-        LCD[eDP LCD パネル<br/>VVX09F035M10 8.9型 1920x1200]
+        LCD[LVDS LCD パネル<br/>N070ICG-LD1 7型 1280x800]
         ANT[Wi-Fi アンテナ<br/>U.FL]
         HALL[ホールセンサー<br/>蓋開閉]
     end
@@ -24,7 +24,7 @@ flowchart LR
         CMX2[Bentoio CMX2<br/>+ CM5 16GB Wireless]
         SSD[M.2 2230/2242 NVMe]
         HDMIB[HDMI/LAN ドーター<br/>または自作 FPC→HDMI 基板]
-        EDPB[HDMI→eDP 変換基板<br/>45x45 mm]
+        DISPB[表示コントローラー<br/>VS-V56SP-V1 82x60 mm]
         KBD[RP2040 キーボード<br/>コントローラ（自作）]
         KEYS[キーボード<br/>（オリジナル流用 or 新規）]
         PT[ポインティング<br/>デバイス（任意）]
@@ -38,14 +38,14 @@ flowchart LR
     PACK --- GAUGE
     CHG -- SYS 6.0–8.4V --> BUCK1 & BUCK2
     BUCK1 -- 5V GPIO pin2/6 --> CMX2
-    BUCK2 -- 5V --> EDPB
+    BUCK2 -- 5V --> DISPB
     GAUGE -- I2C --> CMX2
     EC -- I2C --> CHG & PD
     EC -- EN --> BUCK1 & BUCK2
     EC -- 内部 USB2 / PWRBTN --> CMX2
     CMX2 --- SSD
     CMX2 --- USBA
-    CMX2 -- 20pin FPC --> HDMIB -- HDMI --> EDPB -- eDP 30pin --> LCD
+    CMX2 -- 20pin FPC --> HDMIB -- Mini HDMI --> DISPB -- LVDS 40pin --> LCD
     CMX2 -- 内部 USB2 JST-PH --> KBD
     KEYS --> KBD
     PT --> KBD
@@ -62,8 +62,8 @@ flowchart LR
 | SoC モジュール | Raspberry Pi CM5（Wireless, 16 GB RAM, Lite = eMMC なし） | BCM2712 Cortex-A76 ×4 @2.4 GHz | SSD ブートなので eMMC は不要。eMMC 付きでも可 |
 | キャリアボード | Bentoio CMX2 V2 | 85 × 85 mm、高さ 11 mm、USB 3.0 Type-A ×2、内部 USB 2.0 JST-PH ×2、M.2 M-Key（2230/2242、PCIe Gen2 x1）、HDMI/LAN は 20pin/12pin FPC でドーター基板へ、DSI/CSI 22pin、ファン 4pin、RTC 電池、電源ボタン | 入力は 5 V・25 W 以上。USB-C PD 入力、または GPIO pin 2/6 からの給電（VIN–VBUS ジャンパ）。**2 系統同時給電は禁止** |
 | ストレージ | M.2 2230 NVMe（低消費電力・DRAM レス） | 512 GB〜1 TB | Gen2 x1 なので約 400 MB/s が上限。高速品は不要で、低発熱品を選ぶ |
-| 液晶 | VVX09F035M10（8.9", 1920×1200, IPS, eDP 30pin） | 外形 203.5 × 135.9 × 最大 4.8 mm、表示領域 191.52 × 119.7 mm | 筐体の奥行きを拡張して収める（D-005） |
-| 表示変換 | HDMI→eDP 変換基板（30pin FPC / 40pin I-PEX） | 45 × 45 mm、5 V/2〜3 A、輝度 8〜100 %（起動時は 70 % 固定） | 公式の対応範囲は 10〜16 インチ。8.9 インチは保証外 → OI-02 |
+| 液晶 | N070ICG-LD1（Innolux、7.0", 1280×800, IPS, LVDS 1ch 8bit 40pin） | 外形 161 × 107 × 最大 4.5 mm、表示領域 149.76 × 93.6 mm（販売店の掲載値） | 筐体の奥行きを約 10 mm 拡張して収める（D-012） |
+| 表示変換 | HDMI→LVDS 表示コントローラー VSDISPLAY VS-V56SP-V1 | 82 × 60 × 5 mm、Mini HDMI ×2 入力、LVDS 40pin 出力、DC 12 V（2 A 以上の電源を推奨） | パネルとのセット品（OI-02）。輝度の操作方法は未確認 → OI-04 |
 | キーボード | RP2040 自作コントローラ（QMK） | USB HID。CMX2 内部 USB ヘッダ #1 へ接続 | 詳細は [07-keyboard-board.md](07-keyboard-board.md) |
 | 電源 | 自作電源基板 | USB-C PD シンク + 2S NVDC 充電 + 燃料計 + 5 V 降圧 ×2 + RP2040 EC | 詳細は [06-power-board.md](06-power-board.md)。評価ボードは使わず、最初の版（Rev A）を評価用を兼ねて製作する |
 | バッテリー | 18650 × 6（2S3P） | 公称 7.2 V、約 10.2〜10.5 Ah（約 74 Wh） | 2S 保護・バランス・NTC・ヒューズ付き |
@@ -110,24 +110,24 @@ USB-C (5–20 V, PD)
 | CM5（SoC/RAM/Wi-Fi） | 2.8 W | 6.0 W | 5.0 W | 12 W |
 | CMX2 周辺回路 | 0.3 W | 0.3 W | 0.3 W | 0.5 W |
 | NVMe SSD | 0.4 W | 0.4 W | 0.8 W | 2.5 W |
-| LCD パネル（輝度 150 cd/m² 相当） | 2.0 W | 2.0 W | 2.0 W | 4.0 W |
-| HDMI→eDP 変換基板 | 0.8 W | 0.8 W | 0.8 W | 1.2 W |
+| LCD パネル（輝度 150 cd/m² 相当） | 1.2 W | 1.2 W | 1.2 W | 2.5 W |
+| 表示コントローラー（VS-V56SP-V1） | 1.0 W | 1.0 W | 1.0 W | 1.5 W |
 | キーボード（RP2040） | 0.1 W | 0.1 W | 0.1 W | 0.15 W |
 | ファン | 0 W | 0.2 W | 0.2 W | 0.5 W |
 | USB 外部機器 | 0 W | 0 W | 0 W | 9 W |
-| **小計（5 V 側）** | **6.4 W** | **9.8 W** | **9.2 W** | **約 30 W** |
-| バッテリー側（DC/DC 効率 88 %） | 7.3 W | 11.1 W | 10.5 W | 34 W |
+| **小計（5 V 側）** | **5.8 W** | **9.2 W** | **8.6 W** | **約 29 W** |
+| バッテリー側（DC/DC 効率 88 %） | 6.6 W | 10.5 W | 9.8 W | 33 W |
 
 ### 4.2 駆動時間の見積もり
 
 | セル容量 | パック容量（7.2 V 公称） | 実効容量（×0.9） | 条件 A | 条件 B | 開発作業 |
 |----------|----------------------|------------------|--------|--------|----------|
-| 3000 mAh | 64.8 Wh | 58 Wh | 8.0 h | 5.2 h | 5.5 h |
-| 3450 mAh（NCR18650GA 等） | 74.5 Wh | 67 Wh | **9.2 h** | **6.0 h** | 6.4 h |
-| 3500 mAh（MJ1 / 35E 等） | 75.6 Wh | 68 Wh | 9.3 h | 6.1 h | 6.5 h |
+| 3000 mAh | 64.8 Wh | 58 Wh | 8.8 h | 5.5 h | 5.9 h |
+| 3450 mAh（NCR18650GA 等） | 74.5 Wh | 67 Wh | **10.2 h** | **6.4 h** | 6.8 h |
+| 3500 mAh（MJ1 / 35E 等） | 75.6 Wh | 68 Wh | 10.3 h | 6.5 h | 6.9 h |
 
 **結論**: 条件 A（PR-01 の主要件）は、3000 mAh 級のセルでも 6 時間を十分に超える見込み。
-条件 B を 6 時間に近づけるには、3450 mAh 以上のセルが必要で、輝度を抑えたり、再生解像度を 720p に下げたりする運用上の工夫も要る（Pi 5 は H.264 のハードウェアデコードを持たないため、コーデックの切り替えでは改善しない）。
+条件 B は、3450 mAh 以上のセルなら 6 時間をわずかに超える見込み。余裕は小さいので、輝度を抑えたり、再生解像度を 720p に下げたりする運用上の工夫も考えておく（Pi 5 は H.264 のハードウェアデコードを持たないため、コーデックの切り替えでは改善しない）。
 
 ### 4.3 電流定格
 
@@ -135,6 +135,6 @@ USB-C (5–20 V, PD)
 |------|-----|------|
 | Buck #1 出力 | 5.1 V / 6 A | CMX2 要求 25 W ＋ マージン |
 | Buck #2 出力 | 5.0 V / 3 A | 変換基板の要求 |
-| バッテリー最大放電 | 約 5.7 A（セルあたり約 1.9 A） | 34 W ÷ 6.0 V（放電末期電圧） |
+| バッテリー最大放電 | 約 5.5 A（セルあたり約 1.8 A） | 33 W ÷ 6.0 V（放電末期電圧） |
 | 充電電流 | 3〜4 A（セルあたり 1.0〜1.3 A ≒ 0.3〜0.4 C） | 発熱と寿命のバランス |
 | 必要な PD 電力 | 45 W 以上推奨（60 W で余裕あり） | 充電 8.4 V × 4 A ＝ 34 W ＋ システム 10 W ÷ 効率 0.92 |
