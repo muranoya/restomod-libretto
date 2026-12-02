@@ -63,7 +63,7 @@ flowchart LR
 | キャリアボード | Bentoio CMX2 V2 | 85 × 85 mm、高さ 11 mm（付属の 5 mm ヒートシンク込み）、USB 3.0 Type-C ×2（ホスト）、内部 USB 2.0 JST-PH ×2（0.5 A / 2.0 A）、M.2 M-Key（2230/2242、PCIe Gen2 x1）、HDMI は 20pin・LAN は 12pin の FPC（0.5 mm ピッチ）、DSI/CSI 22pin、ファン 4pin、RTC 電池、電源ボタン | 入力は 5 V・25 W 以上。USB-C PD 入力、または GPIO pin 2/6 からの給電（VIN–VBUS ジャンパ）。**2 系統同時給電は禁止**。HDMI/LAN アダプタは別売り。回路図は非公開（STEP ファイルは公開） |
 | ストレージ | M.2 2230 NVMe（低消費電力・DRAM レス） | 512 GB〜1 TB | Gen2 x1 なので約 400 MB/s が上限。高速品は不要で、低発熱品を選ぶ |
 | 液晶 | N070ICG-LD1（Innolux、6.95", 1280×800, LVDS 1ch 8bit 39pin） | 外形 161 × 107 × 最大 4.46 mm（裏面）、表示領域 149.76 × 93.6 mm、400 cd/m²、グレア、85 g。ロジック 3.3 V / 273 mA typ。バックライトの LED ドライバを内蔵（LED_VCCS 6〜21 V、12 V 時 104 mA typ、LED_EN と LED_PWM で制御） | 公式データシート（Version 2.0）の値。筐体の奥行きを約 10 mm 拡張して収める（D-012） |
-| 表示変換 | HDMI→LVDS 表示コントローラー VSDISPLAY VS-V56SP-V1 | 82 × 60 × 5 mm、Mini HDMI ×2 入力、LVDS 40pin 出力、DC 12 V（2 A 以上の電源を推奨） | パネルとのセット品（OI-02）。輝度の操作方法は未確認 → OI-04 |
+| 表示変換 | HDMI→LVDS 表示コントローラー VSDISPLAY VS-V56SP-V1 | 82 × 60 × 5 mm、スケーラーは MStar TSUMV56（チップの印字から推定）、Mini HDMI ×2 入力、LVDS 出力、バックライト用コネクタ、DC 12 V（3.5 × 1.35 mm ジャック、2 A 以上の電源を推奨） | パネルとのセット品（OI-02）。仕様は商品画像から読み取った。輝度はパネルの LED_PWM を CM5 から直接駆動する（OI-04） |
 | キーボード | RP2040 自作コントローラ（QMK） | USB HID。CMX2 内部 USB ヘッダ #1 へ接続 | 詳細は [07-keyboard-board.md](07-keyboard-board.md) |
 | 電源 | 自作電源基板 | USB-C PD シンク + 2S NVDC 充電 + 燃料計 + 5 V 降圧 + 12 V 昇圧 + RP2040 EC | 詳細は [06-power-board.md](06-power-board.md)。評価ボードは使わず、最初の版（Rev A）を評価用を兼ねて製作する |
 | バッテリー | 18650 × 6（2S3P） | 公称 7.2 V、約 10.2〜10.5 Ah（約 74 Wh） | 2S 保護・バランス・NTC・ヒューズ付き |
