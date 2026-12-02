@@ -30,7 +30,7 @@ flowchart LR
         PT[ポインティング<br/>デバイス（任意）]
         AUD[I2S アンプ+SP<br/>（任意）]
         FAN[ブロワーファン]
-        USBA[USB 3.0 Type-A x2]
+        USBA[USB 3.0 Type-C x2]
     end
 
     USBC --> PD --> CHG
@@ -60,7 +60,7 @@ flowchart LR
 | 部位 | 採用（予定） | 主な仕様 | 備考 |
 |------|-------------|----------|------|
 | SoC モジュール | Raspberry Pi CM5（Wireless, 16 GB RAM, Lite = eMMC なし） | BCM2712 Cortex-A76 ×4 @2.4 GHz | SSD ブートなので eMMC は不要。eMMC 付きでも可 |
-| キャリアボード | Bentoio CMX2 V2 | 85 × 85 mm、高さ 11 mm、USB 3.0 Type-A ×2、内部 USB 2.0 JST-PH ×2、M.2 M-Key（2230/2242、PCIe Gen2 x1）、HDMI/LAN は 20pin/12pin FPC でドーター基板へ、DSI/CSI 22pin、ファン 4pin、RTC 電池、電源ボタン | 入力は 5 V・25 W 以上。USB-C PD 入力、または GPIO pin 2/6 からの給電（VIN–VBUS ジャンパ）。**2 系統同時給電は禁止** |
+| キャリアボード | Bentoio CMX2 V2 | 85 × 85 mm、高さ 11 mm（付属の 5 mm ヒートシンク込み）、USB 3.0 Type-C ×2（ホスト）、内部 USB 2.0 JST-PH ×2（0.5 A / 2.0 A）、M.2 M-Key（2230/2242、PCIe Gen2 x1）、HDMI は 20pin・LAN は 12pin の FPC（0.5 mm ピッチ）、DSI/CSI 22pin、ファン 4pin、RTC 電池、電源ボタン | 入力は 5 V・25 W 以上。USB-C PD 入力、または GPIO pin 2/6 からの給電（VIN–VBUS ジャンパ）。**2 系統同時給電は禁止**。HDMI/LAN アダプタは別売り。回路図は非公開（STEP ファイルは公開） |
 | ストレージ | M.2 2230 NVMe（低消費電力・DRAM レス） | 512 GB〜1 TB | Gen2 x1 なので約 400 MB/s が上限。高速品は不要で、低発熱品を選ぶ |
 | 液晶 | N070ICG-LD1（Innolux、7.0", 1280×800, IPS, LVDS 1ch 8bit 40pin） | 外形 161 × 107 × 最大 4.5 mm、表示領域 149.76 × 93.6 mm（販売店の掲載値） | 筐体の奥行きを約 10 mm 拡張して収める（D-012） |
 | 表示変換 | HDMI→LVDS 表示コントローラー VSDISPLAY VS-V56SP-V1 | 82 × 60 × 5 mm、Mini HDMI ×2 入力、LVDS 40pin 出力、DC 12 V（2 A 以上の電源を推奨） | パネルとのセット品（OI-02）。輝度の操作方法は未確認 → OI-04 |
@@ -81,7 +81,7 @@ USB-C (5–20 V, PD)
          └─ SYS（6.0–8.4 V）
              ├─ Buck #1  5.1 V / 6 A ──► CMX2（GPIO 5V/GND、またはパッドへ直付け）
              │                             ├─ CM5
-             │                             ├─ USB-A ×2（最大 0.9 A ×2）
+             │                             ├─ USB-C ×2（USB 3.0、最大 0.9 A ×2）
              │                             ├─ M.2 SSD
              │                             ├─ ファン
              │                             ├─ 内部 USB → RP2040 キーボード
