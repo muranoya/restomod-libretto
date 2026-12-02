@@ -1,0 +1,181 @@
+"""Libretto 30 (CTA) オリジナル筐体の外形モデル。
+
+実機をノギスで測った寸法から、閉じた状態の外形を作る。
+穴・欠け・天板のボタン・液晶面の凹凸はすべて埋めた、中身の詰まった外形にしてある。
+
+座標系（閉じた状態、キーボード側を手前に置いて上から見る）:
+    X: 幅（左端 0 → 右端 210）
+    Y: 奥行き（手前 0 → 奥 115.2、ヒンジ側が奥）
+    Z: 高さ（底面 0 → 上）
+
+実行: uv run python libretto30_case.py   → out/ に STEP / STL を出力する
+"""
+
+from pathlib import Path
+
+import cadquery as cq
+
+# ---------------------------------------------------------------- 実測値
+W = 210.0  # 全幅
+D = 115.2  # 本体の奥行き
+BASE_H = 22.6  # 本体（キーボード側）の厚さ
+BASE_FRONT_BOTTOM_R = 8.2  # 本体の手前・下側の角の R
+
+# キーボード開口
+KB_SIDE = 3.9  # 開口の左右の縁の幅
+KB_FRONT = 29.0  # パームレストの奥行き（手前の端 → 開口）
+KB_DEPTH_Y = 72.9  # 開口の奥行き
+KB_POCKET = 5.6  # 開口の深さ（キーボードの厚さ）
+
+# ヒンジ（本体側の端キャップと液晶側の中央の筒）
+HINGE_D = 11.4  # ヒンジ部の奥行き
+HINGE_H = 10.0  # ヒンジ部の高さ（本体の上面から）
+HINGE_GAP = 1.5  # 液晶の奥の端と端キャップの隙間
+CAP_L = 16.5  # 左の端キャップの長さ
+CAP_R = 27.0  # 右の端キャップの長さ
+
+# 液晶側
+LID_D = 101.2  # 液晶側の奥行き
+LID_H = 10.0  # 液晶側の厚さ（縁）
+LID_CROWN = 1.0  # 天板中央の盛り上がり
+LID_SEAM = 28.3  # 天板の分割線の位置（左右の端から）
+
+# ---------------------------------------------------------------- 推定値（写真からの推定。実測で置き換える）
+LID_GAP = 0.4  # 閉じたときの本体と液晶側の隙間（全高 34 mm のカタログ値から逆算）
+BARREL_CLEAR = 0.5  # 端キャップと中央の筒の左右の隙間
+CORNER_R = 2.0  # 上から見た四隅の R
+EDGE_R = 1.0  # その他の稜線の R
+HINGE_TOP_R = 3.0  # ヒンジ部の奥・上側の角の R
+SEAM_W = 0.5  # 分割線の溝の幅
+SEAM_DEPTH = 0.3  # 分割線の溝の深さ
+
+# ---------------------------------------------------------------- 導出値
+HINGE_Y0 = D - HINGE_D  # ヒンジ部の手前の面
+LID_Y1 = HINGE_Y0 - HINGE_GAP  # 液晶側の奥の端
+LID_Y0 = LID_Y1 - LID_D  # 液晶側の手前の端（実測どおりなら本体の手前の端より少し奥）
+LID_Z0 = BASE_H + LID_GAP
+BARREL_X0 = CAP_L + BARREL_CLEAR
+BARREL_X1 = W - CAP_R - BARREL_CLEAR
+
+
+def box(x0, y0, z0, x1, y1, z1) -> cq.Workplane:
+    """2 点の座標で指定する直方体。"""
+    return (
+        cq.Workplane("XY")
+        .box(x1 - x0, y1 - y0, z1 - z0, centered=False)
+        .translate((x0, y0, z0))
+    )
+
+
+def make_base() -> cq.Workplane:
+    """本体（キーボード側）。ヒンジの端キャップを含む。"""
+    # 側面の断面（手前・下の R8.2、手前・上の R1）を幅方向に押し出し、左右の面の外周を丸める。
+    # 先に四隅を丸めると稜線が接線でつながり、手前だけに付けたい R が外周全体に広がるため、この順序にする。
+    r, e = BASE_FRONT_BOTTOM_R, EDGE_R
+    k = 1 - 0.5**0.5  # 円弧の中点（45°の位置）を出すための係数
+    profile = (
+        cq.Workplane("YZ")
+        .moveTo(r, 0)
+        .lineTo(D, 0)
+        .lineTo(D, BASE_H)
+        .lineTo(e, BASE_H)
+        .threePointArc((e * k, BASE_H - e * k), (0, BASE_H - e))
+        .lineTo(0, r)
+        .threePointArc((r * k, r * k), (r, 0))
+        .close()
+    )
+    base = profile.extrude(W).faces("<X or >X").edges().fillet(CORNER_R)
+
+    # キーボード開口
+    pocket = box(
+        KB_SIDE,
+        KB_FRONT,
+        BASE_H - KB_POCKET,
+        W - KB_SIDE,
+        KB_FRONT + KB_DEPTH_Y,
+        BASE_H + 1,
+    )
+    base = base.cut(pocket)
+
+    # ヒンジの端キャップ（左右）
+    for x0, x1 in ((0, CAP_L), (W - CAP_R, W)):
+        cap = (
+            box(x0, HINGE_Y0, BASE_H - 1, x1, D, BASE_H + HINGE_H)
+            .edges(">Z and >Y")
+            .fillet(HINGE_TOP_R)
+        )
+        # 外側の縦の稜線を本体の四隅にそろえる
+        outer = "<X" if x0 == 0 else ">X"
+        cap = cap.edges(f"|Z and {outer} and >Y").fillet(CORNER_R)
+        base = base.union(cap)
+
+    return base
+
+
+def make_lid() -> cq.Workplane:
+    """液晶側（閉じた状態）。中央のヒンジの筒を含む。液晶面（下面）は平ら。"""
+    # 奥行き方向の断面: 下面は平ら、上面は中央が LID_CROWN だけ高い円弧
+    y_mid = (LID_Y0 + LID_Y1) / 2
+    profile = (
+        cq.Workplane("YZ", origin=(0, 0, 0))
+        .moveTo(LID_Y0, LID_Z0)
+        .lineTo(LID_Y1, LID_Z0)
+        .lineTo(LID_Y1, LID_Z0 + LID_H)
+        .threePointArc((y_mid, LID_Z0 + LID_H + LID_CROWN), (LID_Y0, LID_Z0 + LID_H))
+        .close()
+    )
+    lid = profile.extrude(W)
+    lid = lid.edges("|Z").fillet(CORNER_R)
+    # 手前の上側の稜線（円弧と手前の面の境目）
+    lid = lid.edges(cq.selectors.NearestToPointSelector((W / 2, LID_Y0, LID_Z0 + LID_H))).fillet(EDGE_R)
+
+    # 中央のヒンジの筒: 液晶側の奥の端から本体の奥の端まで（端キャップとの隙間 1.5 を埋める）
+    barrel = (
+        box(BARREL_X0, LID_Y1 - 1, LID_Z0, BARREL_X1, D, BASE_H + HINGE_H)
+        .edges(">Z and >Y")
+        .fillet(HINGE_TOP_R)
+    )
+    lid = lid.union(barrel)
+
+    # 天板の分割線（左右の端から LID_SEAM の位置）
+    top = LID_Z0 + LID_H + LID_CROWN
+    for x in (LID_SEAM, W - LID_SEAM):
+        groove = box(
+            x - SEAM_W / 2,
+            LID_Y0 - 1,
+            top - SEAM_DEPTH - LID_CROWN,
+            x + SEAM_W / 2,
+            LID_Y1 + 0.01,
+            top + 1,
+        )
+        # 円弧の上面に沿わせるため、上面を下にずらしたものとの差で溝を作る
+        skin = lid.translate((0, 0, -SEAM_DEPTH))
+        lid = lid.cut(groove.cut(skin))
+
+    return lid
+
+
+def main() -> None:
+    out = Path(__file__).parent / "out"
+    out.mkdir(exist_ok=True)
+
+    base = make_base()
+    lid = make_lid()
+
+    for name, part in (("base", base), ("lid", lid)):
+        cq.exporters.export(part, str(out / f"libretto30_{name}.step"))
+        cq.exporters.export(part, str(out / f"libretto30_{name}.stl"), tolerance=0.05, angularTolerance=0.1)
+
+    assy = cq.Assembly(name="libretto30")
+    assy.add(base, name="base", color=cq.Color(0.62, 0.64, 0.64))
+    assy.add(lid, name="lid", color=cq.Color(0.70, 0.72, 0.72))
+    assy.export(str(out / "libretto30_closed.step"))
+
+    bb = base.union(lid).val().BoundingBox()
+    print(f"外形: {bb.xlen:.1f} x {bb.ylen:.1f} x {bb.zlen:.1f} mm")
+    for name, part in (("base", base), ("lid", lid)):
+        print(f"{name}: valid={part.val().isValid()} volume={part.val().Volume() / 1000:.1f} cm3")
+
+
+if __name__ == "__main__":
+    main()
