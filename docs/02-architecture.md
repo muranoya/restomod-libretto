@@ -65,7 +65,7 @@ flowchart LR
 | 液晶 | VVX09F035M10（8.9", 1920×1200, IPS, eDP 30pin） | 外形 203.5 × 135.9 × 最大 4.8 mm、表示領域 191.52 × 119.7 mm | 筐体の奥行きを拡張して収める（D-005） |
 | 表示変換 | HDMI→eDP 変換基板（30pin FPC / 40pin I-PEX） | 45 × 45 mm、5 V/2〜3 A、輝度 8〜100 %（起動時は 70 % 固定） | 公式の対応範囲は 10〜16 インチ。8.9 インチは保証外 → OI-02 |
 | キーボード | RP2040 自作コントローラ（QMK） | USB HID。CMX2 内部 USB ヘッダ #1 へ接続 | 詳細は [07-keyboard-board.md](07-keyboard-board.md) |
-| 電源 | 自作電源基板 | USB-C PD シンク + 2S NVDC 充電 + 燃料計 + 5 V 降圧 ×2 + RP2040 EC | 詳細は [06-power-board.md](06-power-board.md)。試作段階は評価ボードで代用 |
+| 電源 | 自作電源基板 | USB-C PD シンク + 2S NVDC 充電 + 燃料計 + 5 V 降圧 ×2 + RP2040 EC | 詳細は [06-power-board.md](06-power-board.md)。評価ボードは使わず、最初の版（Rev A）を評価用を兼ねて製作する |
 | バッテリー | 18650 × 6（2S3P） | 公称 7.2 V、約 10.2〜10.5 Ah（約 74 Wh） | 2S 保護・バランス・NTC・ヒューズ付き |
 
 ## 3. 電源系統
