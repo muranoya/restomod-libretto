@@ -47,10 +47,13 @@ BARREL_CLEAR = 0.5  # 端キャップと中央の筒の左右の隙間
 CORNER_R = 2.0  # 上から見た四隅の R
 EDGE_R = 1.0  # その他の稜線の R
 HINGE_TOP_R = 3.0  # ヒンジ部の奥・上側の角の R
+HINGE_FRONT_R = 5.0  # 端キャップの液晶側・上側の角の R（液晶側の回転に当たらない大きさ）
+HINGE_CLEARANCE = 0.5  # 液晶側の回転と端キャップの間に最低限空けたい隙間
 SEAM_W = 0.5  # 分割線の溝の幅
 SEAM_DEPTH = 0.3  # 分割線の溝の深さ
 GRIP_H = 5.0  # 滑り止めの高さ（液晶側の厚さの中央に置く）
 GRIP_R = 0.5  # 滑り止めの角の R
+HINGE_OPEN_MAX = 180  # 干渉を確かめる開き角の上限（度）
 
 # ---------------------------------------------------------------- 導出値
 HINGE_Y0 = D - HINGE_D  # ヒンジ部の手前の面
@@ -60,6 +63,9 @@ LID_D = LID_Y1 - LID_Y0  # 液晶側の奥行き（102.3）
 LID_Z0 = BASE_H + LID_GAP
 BARREL_X0 = CAP_L + BARREL_CLEAR
 BARREL_X1 = W - CAP_R - BARREL_CLEAR
+# ヒンジ軸（推定。ヒンジ部の断面の中心に置く）。X 方向に通る
+HINGE_AXIS_Y = HINGE_Y0 + HINGE_D / 2
+HINGE_AXIS_Z = BASE_H + HINGE_H / 2
 
 
 def box(x0, y0, z0, x1, y1, z1) -> cq.Workplane:
@@ -107,6 +113,9 @@ def make_base() -> cq.Workplane:
             box(x0, HINGE_Y0, BASE_H - 1, x1, D, BASE_H + HINGE_H)
             .edges(">Z and >Y")
             .fillet(HINGE_TOP_R)
+            # 液晶側の角。液晶側の奥の端がヒンジ軸のまわりを回る円の内側に収める
+            .edges(cq.selectors.NearestToPointSelector(((x0 + x1) / 2, HINGE_Y0, BASE_H + HINGE_H)))
+            .fillet(HINGE_FRONT_R)
         )
         # 外側の縦の稜線を本体の四隅にそろえる
         outer = "<X" if x0 == 0 else ">X"
@@ -176,6 +185,41 @@ def make_lid() -> cq.Workplane:
     return lid
 
 
+def open_lid(lid: cq.Workplane, angle: float) -> cq.Workplane:
+    """液晶側をヒンジ軸のまわりに angle 度開いた位置に回す（手前の端が上がる向き）。"""
+    return lid.rotate((0, HINGE_AXIS_Y, HINGE_AXIS_Z), (1, HINGE_AXIS_Y, HINGE_AXIS_Z), -angle)
+
+
+def hinge_cap_clearance() -> float:
+    """端キャップの液晶側・上側の角の R の円弧のうち、ヒンジ軸から一番遠い点と、液晶側の奥の端の隙間。"""
+    # R の中心（軸からの相対座標）。円弧上の一番遠い点までの距離 = 中心までの距離 + R
+    cy = HINGE_Y0 + HINGE_FRONT_R - HINGE_AXIS_Y
+    cz = BASE_H + HINGE_H - HINGE_FRONT_R - HINGE_AXIS_Z
+    farthest = (cy**2 + cz**2) ** 0.5 + HINGE_FRONT_R
+    return (HINGE_AXIS_Y - LID_Y1) - farthest
+
+
+def check_hinge_clearance(base: cq.Workplane, lid: cq.Workplane, step: int = 5) -> dict[str, list[tuple[int, float]]]:
+    """液晶側を 0 度から HINGE_OPEN_MAX 度まで開き、本体と重なる角度と体積を範囲ごとに返す。
+
+    範囲は「端キャップ」（左右のキャップの X の範囲）と「中央」（中央の筒の X の範囲）に分ける。
+    """
+    regions = {
+        "端キャップ": [box(-1, -10, -10, CAP_L, D + 10, 60), box(W - CAP_R, -10, -10, W + 1, D + 10, 60)],
+        "中央": [box(CAP_L, -10, -10, W - CAP_R, D + 10, 60)],
+    }
+    hits: dict[str, list[tuple[int, float]]] = {name: [] for name in regions}
+    for angle in range(0, HINGE_OPEN_MAX + 1, step):
+        common = base.val().intersect(open_lid(lid, angle).val())
+        if common.Volume() <= 1e-3:  # 重なりが空のまま範囲の箱と交差させると箱が返るため、先に除く
+            continue
+        for name, boxes in regions.items():
+            volume = sum(common.intersect(b.val()).Volume() for b in boxes)
+            if volume > 1e-3:
+                hits[name].append((angle, volume))
+    return hits
+
+
 def main() -> None:
     out = Path(__file__).parent / "out"
     out.mkdir(exist_ok=True)
@@ -196,6 +240,18 @@ def main() -> None:
     print(f"外形: {bb.xlen:.1f} x {bb.ylen:.1f} x {bb.zlen:.1f} mm")
     for name, part in (("base", base), ("lid", lid)):
         print(f"{name}: valid={part.val().isValid()} volume={part.val().Volume() / 1000:.1f} cm3")
+
+    clearance = hinge_cap_clearance()
+    print(f"端キャップと液晶側の奥の端の隙間（回転中の最小）: {clearance:.2f} mm")
+    assert clearance >= HINGE_CLEARANCE, "HINGE_FRONT_R が小さく、液晶側を開くと端キャップに近すぎる"
+
+    for name, hits in check_hinge_clearance(base, lid).items():
+        if hits:
+            angles = [a for a, _ in hits]
+            worst = max(v for _, v in hits)
+            print(f"ヒンジの干渉（{name}）: {min(angles)}〜{max(angles)} 度で重なる（最大 {worst:.1f} mm3）")
+        else:
+            print(f"ヒンジの干渉（{name}）: 0〜{HINGE_OPEN_MAX} 度で重ならない")
 
 
 if __name__ == "__main__":
