@@ -5,7 +5,8 @@
 ```mermaid
 flowchart LR
     subgraph LID[蓋 Lid]
-        LCD[LVDS LCD パネル<br/>N070ICG-LD1 7型 1280x800]
+        LCD[DSI 表示モジュール<br/>Waveshare 7inch DSI LCD E<br/>7型 1280x800 タッチ付き]
+        LADP[DSI 変換基板<br/>（蓋側）]
         ANT[Wi-Fi アンテナ<br/>U.FL]
         HALL[ホールセンサー<br/>蓋開閉]
     end
@@ -23,8 +24,7 @@ flowchart LR
         PACK[バッテリーパック<br/>18650 2S3P<br/>保護IC+バランス+NTC+Fuse]
         CMX2[Bentoio CMX2<br/>+ CM5 16GB Wireless]
         SSD[M.2 2230/2242 NVMe]
-        HDMIB[汎用 FPC HDMI キット<br/>Mini HDMI オス変換基板]
-        DISPB[表示コントローラー<br/>VS-V56SP-V1 82x60 mm]
+        BADP[DSI 変換基板<br/>（本体側）]
         KBD[RP2040 キーボード<br/>コントローラ（自作）]
         KEYS[キーボード<br/>（オリジナル流用 or 新規）]
         PT[ポインティング<br/>デバイス（任意）]
@@ -38,14 +38,14 @@ flowchart LR
     PACK --- GAUGE
     CHG -- SYS 6.0–8.4V --> BUCK1 & BUCK2
     BUCK1 -- 5V GPIO pin2/6 --> CMX2
-    BUCK2 -- 12V --> DISPB
+    BUCK2 -- 12V --> LCD
     GAUGE -- I2C --> CMX2
     EC -- I2C --> CHG & PD
     EC -- EN --> BUCK1 & BUCK2
     EC -- 内部 USB2 / PWRBTN --> CMX2
     CMX2 --- SSD
     CMX2 --- USBA
-    CMX2 -- 20pin FPC --> HDMIB -- Mini HDMI --> DISPB -- LVDS 39pin --> LCD
+    CMX2 -- DSI1 22pin FPC --> BADP -- ヒンジ: 極細同軸 / フレキ --> LADP -- 15pin FPC --> LCD
     CMX2 -- 内部 USB2 JST-PH --> KBD
     KEYS --> KBD
     PT --> KBD
@@ -60,10 +60,9 @@ flowchart LR
 | 部位 | 採用（予定） | 主な仕様 | 備考 |
 |------|-------------|----------|------|
 | SoC モジュール | Raspberry Pi CM5（Wireless, 16 GB RAM, Lite = eMMC なし） | BCM2712 Cortex-A76 ×4 @2.4 GHz | SSD ブートなので eMMC は不要。eMMC 付きでも可 |
-| キャリアボード | Bentoio CMX2 V2 | 85 × 85 mm、高さ 11 mm（付属の 5 mm ヒートシンク込み）、USB 3.0 Type-C ×2（ホスト）、内部 USB 2.0 JST-PH ×2（0.5 A / 2.0 A）、M.2 M-Key（2230/2242、PCIe Gen2 x1）、HDMI は 20pin・LAN は 12pin の FPC（0.5 mm ピッチ）、DSI/CSI 22pin、ファン 4pin、RTC 電池、電源ボタン | 入力は 5 V・25 W 以上。USB-C PD 入力、または GPIO pin 2/6 からの給電（VIN–VBUS ジャンパ）。**2 系統同時給電は禁止**。HDMI/LAN アダプタは別売り。回路図は非公開（STEP ファイルは公開） |
+| キャリアボード | Bentoio CMX2 V2 | 85 × 85 mm、高さ 11 mm（付属の 5 mm ヒートシンク込み）、USB 3.0 Type-C ×2（ホスト）、内部 USB 2.0 JST-PH ×2（0.5 A / 2.0 A）、M.2 M-Key（2230/2242、PCIe Gen2 x1）、HDMI は 20pin・LAN は 12pin の FPC（0.5 mm ピッチ）、DSI1/CSI1 22pin（0.5 mm ピッチ、4 レーン、CM5 IO ボードの J16 と同じ構成）、ファン 4pin、RTC 電池、電源ボタン | 入力は 5 V・25 W 以上。USB-C PD 入力、または GPIO pin 2/6 からの給電（VIN–VBUS ジャンパ）。**2 系統同時給電は禁止**。HDMI/LAN アダプタは別売り。回路図は非公開（STEP ファイルは公開） |
 | ストレージ | M.2 2230 NVMe（低消費電力・DRAM レス） | 512 GB〜1 TB | Gen2 x1 なので約 400 MB/s が上限。高速品は不要で、低発熱品を選ぶ |
-| 液晶 | N070ICG-LD1（Innolux、6.95", 1280×800, LVDS 1ch 8bit 39pin） | 外形 161 × 107 × 最大 4.46 mm（裏面）、表示領域 149.76 × 93.6 mm、400 cd/m²、グレア、85 g。ロジック 3.3 V / 273 mA typ。バックライトの LED ドライバを内蔵（LED_VCCS 6〜21 V、12 V 時 104 mA typ、LED_EN と LED_PWM で制御） | 公式データシート（Version 2.0）の値。筐体の奥行きを約 10 mm 拡張して収める（D-012） |
-| 表示変換 | HDMI→LVDS 表示コントローラー VSDISPLAY VS-V56SP-V1 | 82 × 60 × 5 mm、スケーラーは MStar TSUMV56（チップの印字から推定）、Mini HDMI ×2 入力、LVDS 出力、バックライト用コネクタ、DC 12 V（3.5 × 1.35 mm ジャック、2 A 以上の電源を推奨） | パネルとのセット品（OI-02）。仕様は商品画像から読み取った。輝度はパネルの LED_PWM を CM5 から直接駆動する（OI-04） |
+| 表示 | Waveshare 7inch DSI LCD (E)（7 型、1280×800、IPS、MIPI DSI、静電容量式タッチ） | 外形 170.18 × 104.20 mm、前面から背面の基板まで 6.90 mm（ガラスとパネルは 4.30 mm）。黒い縁はカバーガラスに印刷（左右 9.19 mm、上下 4.55 mm）、角は R4.5。背面の駆動基板は 110 × 76 mm で、表示側の DSI コネクタは 15pin 1.0 mm（2 レーン）、電源は 5 V（4pin ヘッダまたは USB-C） | 寸法は販売ページの寸法図の値（OI-02）。表示変換のチップが要らず、CMX2 の DSI1 に直接つなぐ（D-016）。輝度はドライバのバックライトのデバイスで変える（OI-04） |
 | キーボード | RP2040 自作コントローラ（QMK） | USB HID。CMX2 内部 USB ヘッダ #1 へ接続 | 詳細は [07-keyboard-board.md](07-keyboard-board.md) |
 | 電源 | 自作電源基板 | USB-C PD シンク + 2S NVDC 充電 + 燃料計 + 5 V 降圧 + 12 V 昇圧 + RP2040 EC | 詳細は [06-power-board.md](06-power-board.md)。評価ボードは使わず、最初の版（Rev A）を評価用を兼ねて製作する |
 | バッテリー | 18650 × 6（2S3P） | 公称 7.2 V、約 10.2〜10.5 Ah（約 74 Wh） | 2S 保護・バランス・NTC・ヒューズ付き |
