@@ -8,7 +8,7 @@ flowchart LR
         LCD[DSI 表示モジュール<br/>Waveshare 7inch DSI LCD E<br/>7型 1280x800 タッチ付き]
         LADP[DSI 変換基板<br/>（蓋側）]
         ANT[Wi-Fi アンテナ<br/>U.FL]
-        HALL[ホールセンサー<br/>蓋開閉]
+        LIDPIN[突起<br/>蓋開閉検知用]
     end
 
     subgraph BASE[本体 Base]
@@ -28,6 +28,7 @@ flowchart LR
         KBD[RP2040 キーボード<br/>コントローラ（自作）]
         KEYS[キーボード<br/>（オリジナル流用 or 新規）]
         PT[ポインティング<br/>デバイス（任意）]
+        LIDSW[蓋スイッチ<br/>機械式]
         AUD[I2S アンプ+SP<br/>（任意）]
         FAN[ブロワーファン]
         USBA[USB 3.0 Type-C x2]
@@ -49,7 +50,7 @@ flowchart LR
     CMX2 -- 内部 USB2 JST-PH --> KBD
     KEYS --> KBD
     PT --> KBD
-    HALL --> CMX2
+    LIDPIN -. 閉じると押す .-> LIDSW --> CMX2
     ANT --- CMX2
     CMX2 -- I2S --> AUD
     CMX2 --> FAN
