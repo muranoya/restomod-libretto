@@ -49,7 +49,7 @@ flowchart LR
     EC -- EN --> B1 & B2
     EC -- PWR_BTN --> CMX2
     CMX2 -- 3V3 監視 --> EC
-    EC -- USB --> CMX2USB[CMX2 内部 USB ヘッダ #2]
+    EC -- USB --> CMX2USB[CMX2 内部 USB ヘッダ<br/>（0.5 A 側）]
     GAUGE -- I2C1 --> PI[CM5 I2C]
     BTN[電源ボタン] --> EC
 ```
@@ -75,7 +75,7 @@ flowchart LR
 | 2S の POR 既定値 | ICHG 1 A、VREG 8.4 V、VSYSMIN 7 V | EC が止まっても **1 A・8.4 V の安全側で自律充電**し続ける |
 | ウォッチドッグ | 160 s。満了すると既定値（上記）に戻る | EC が定期的にキックする。EC がハングすると自動で安全側に戻る |
 | 入力電流制限 | IINDPM 0.1〜3.3 A。ILIM_HIZ ピンで上限をクランプ | ILIM_HIZ は REGN に接続（クランプ最大）。EC が PD 契約に合わせて IINDPM を設定する |
-| バッテリー放電電流 | **連続 6 A RMS、ピーク 10 A（1 秒まで）**、IBAT_OCP 9.3 A | 本機の最大は約 5.3 A（02 §4.3）。**マージンが小さい**ので、USB 外部機器の大電流使用に注意 |
+| バッテリー放電電流 | **連続 6 A RMS、ピーク 10 A（1 秒まで）**、IBAT_OCP 9.3 A | 本機の最大は約 5.5 A（02 §4.3）。**マージンが小さい**ので、USB 外部機器の大電流使用に注意 |
 | 静止電流 | バッテリーのみで 17 µA、シャットダウン時 0.5 µA | PB-08 を満たせる |
 | Ship モード | SDRV で外付け N-FET を OFF。QON / アダプタ挿入 / I2C で復帰 | 長期保管モードとして使う |
 | 単一入力構成 | VAC1 を VBUS に短絡すれば ACFET/RBFET が不要 | 部品点数を削減できる |
@@ -142,7 +142,7 @@ PDO は 5 V を含めて 3 つしか持てないため、15 V より対応する
 | GP18 | USB_VBUS_DET | in | CMX2 側 USB の VBUS（分圧）。セルフパワー機器として必要 |
 | GP26 (ADC0) | VSYS_MON | ain | SYS の分圧。BQ25798 ADC のバックアップ |
 | GP27 (ADC1) | BOARD_NTC | ain | 基板温度 |
-| USB | D+ / D- | — | CMX2 内部 USB ヘッダ #2 へ。Pi との通信と、Pi からのファームウェア更新に使う |
+| USB | D+ / D- | — | CMX2 内部 USB ヘッダの 0.5 A 側へ（2.0 A 側はキーボード基板、D-018）。Pi との通信と、Pi からのファームウェア更新に使う |
 | SWD | SWCLK / SWDIO | — | 書き込み用のパッド |
 
 使用数は 18 本で、RP2040（30 本）に十分な余裕がある。周辺回路は W25Q16JV（USON-8）、12 MHz 水晶、デカップリング（RP2040 ハードウェア設計ガイドに準拠）。
@@ -197,7 +197,7 @@ stateDiagram-v2
 | J4 5V_MAIN | CMX2 GPIO | 5V ×2, GND ×2 | 2.54 mm ピッチ 2×2 ハウジングで pin 2/4/6/9 へ接続（または CMX2 の 5 V パッドへ直付け） |
 | J5 5V_DISP | DSI 変換基板（本体側） | 5V, GND | 変換基板からヒンジのケーブルを通って表示モジュールへ（05 の OI-09）。JST-SH 2pin 程度 |
 | J6 Pi 信号 | CMX2 | PWRBTN, 3V3_SENSE, GND, I2C1 SDA/SCL（燃料計） | JST-SH 6pin |
-| J7 USB | CMX2 内部 USB ヘッダ #2 | VBUS, D−, D+, GND | JST-PH 4pin（ピン順は CMX2 側に合わせる） |
+| J7 USB | CMX2 内部 USB ヘッダ（0.5 A 側） | VBUS, D−, D+, GND | JST-PH 4pin（ピン順は CMX2 側に合わせる） |
 | J8 電源ボタン / LED | 筐体 | BTN, LED_CHG, LED_PWR, GND | JST-SH 4pin |
 | J9 SWD | 書き込み | SWCLK, SWDIO, GND, 3V3 | テストパッド（Tag-Connect 互換も検討） |
 

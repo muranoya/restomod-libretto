@@ -26,7 +26,7 @@
 | [docs/04-tools.md](docs/04-tools.md) | 必要な道具・ソフトウェア |
 | [docs/05-risks-and-open-issues.md](docs/05-risks-and-open-issues.md) | リスク・未決事項・決定記録 |
 | [docs/06-power-board.md](docs/06-power-board.md) | 電源基板（USB-C PD / 2S 充電 / 5 V 系統 / RP2040 EC）の設計と実現可能性の評価 |
-| [docs/07-keyboard-board.md](docs/07-keyboard-board.md) | キーボード基板（RP2040 + QMK）の設計と実現可能性の評価 |
+| [docs/07-keyboard-board.md](docs/07-keyboard-board.md) | キーボード基板（RP2040 + QMK、オーディオ、蓋スイッチ）の設計と実現可能性の評価 |
 
 ## 3D データ
 
