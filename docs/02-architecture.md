@@ -9,6 +9,8 @@ flowchart LR
         LADP[DSI 変換基板<br/>（蓋側）]
         ANT[Wi-Fi アンテナ<br/>U.FL]
         LIDPIN[突起<br/>蓋開閉検知用]
+        PT[円形トラックパッド<br/>Cirque TM023023<br/>液晶の右横]
+        BTN[クリックボタン L / R<br/>蓋の裏]
     end
 
     subgraph BASE[本体 Base]
@@ -31,7 +33,6 @@ flowchart LR
             LIDSW[蓋スイッチ<br/>機械式]
         end
         KEYS[キーボード<br/>（オリジナル流用 or 新規）]
-        PT[ポインティング<br/>デバイス（任意）]
         SP[スピーカー L / R]
         FAN[ブロワーファン]
         USBA[USB 3.0 Type-C x2]
@@ -52,7 +53,8 @@ flowchart LR
     CMX2 -- DSI1 22pin FPC --> BADP -- ヒンジ: 極細同軸 / フレキ --> LADP -- 15pin FPC --> LCD
     CMX2 -- 内部 USB2 JST-PH（2.0 A 側） --> KBD
     KEYS --> KBD
-    PT --> KBD
+    PT -- I2C（ヒンジ） --> KBD
+    BTN -- （ヒンジ） --> KBD
     LIDPIN -. 閉じると押す .-> LIDSW -- GPIO26 --> CMX2
     ANT --- CMX2
     CMX2 -- I2S --> AUD --> SP
@@ -68,6 +70,7 @@ flowchart LR
 | ストレージ | M.2 2230 NVMe（低消費電力・DRAM レス） | 512 GB〜1 TB | Gen2 x1 なので約 400 MB/s が上限。高速品は不要で、低発熱品を選ぶ |
 | 表示 | Waveshare 7inch DSI LCD (E)（7 型、1280×800、IPS、MIPI DSI、静電容量式タッチ） | 外形 170.18 × 104.20 mm、前面から背面の基板まで 6.90 mm（ガラスとパネルは 4.30 mm）。黒い縁はカバーガラスに印刷（左右 9.19 mm、上下 4.55 mm）、角は R4.5。背面の駆動基板は 110 × 76 mm で、表示側の DSI コネクタは 15pin 1.0 mm（2 レーン）、電源は 5 V（4pin ヘッダまたは USB-C） | 寸法は販売ページの寸法図の値（OI-02）。表示変換のチップが要らず、CMX2 の DSI1 に直接つなぐ（D-016）。輝度はドライバのバックライトのデバイスで変える（OI-04） |
 | キーボード基板 | 自作基板（RP2040 + QMK、I2S アンプ、蓋スイッチ） | キーボードは USB HID で、CMX2 の内部 USB ヘッダの 2.0 A 側へ接続。オーディオ（MAX98357A ×2、ステレオ）と蓋スイッチは 40pin ヘッダの GPIO へ直接つなぐ | 1 枚にまとめた理由は 07 §2.2（D-018）。詳細は [07-keyboard-board.md](07-keyboard-board.md) |
+| ポインティング | Cirque TM023023（23 mm 円形トラックパッド）＋ 蓋の裏の左右のクリックボタン | 蓋の液晶の右横（オリジナルのスティックの位置）。I2C でヒンジを通してキーボード基板の RP2040 へつなぐ | D-019、05 の OI-07 |
 | 電源 | 自作電源基板 | USB-C PD シンク + 2S NVDC 充電 + 燃料計 + 5 V 降圧（CMX2 用・表示用の 2 系統）+ RP2040 EC | 詳細は [06-power-board.md](06-power-board.md)。評価ボードは使わず、最初の版（Rev A）を評価用を兼ねて製作する |
 | バッテリー | 18650 × 6（2S3P） | 公称 7.2 V、約 10.2〜10.5 Ah（約 74 Wh） | 2S 保護・バランス・NTC・ヒューズ付き |
 
