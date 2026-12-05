@@ -1,0 +1,616 @@
+(kicad_symbol_lib
+  (version 20220914)
+  (generator kicad_symbol_editor)
+  (symbol
+    "BQ25798"
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "U" (at -11.43 29.21 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Value" "BQ25798" (at -11.43 -29.21 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+    (property
+      "Datasheet"
+      "https://www.ti.com/lit/ds/symlink/bq25798.pdf"
+      (at 0 0 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+    (property
+      "ki_description"
+      "1-4S buck-boost NVDC charger, VQFN-HR 29 (RQM). フットプリントは TI の Ultra Librarian から取得する"
+      (at 0 0 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+    (symbol
+      "BQ25798_0_1"
+      (rectangle
+        (start -11.43 27.94)
+        (end 11.43 -27.94)
+        (stroke (width 0.254) (type default))
+        (fill (type background))
+      )
+    )
+    (symbol
+      "BQ25798_1_1"
+      (pin
+        power_in
+        line
+        (at -13.97 25.4 0)
+        (length 2.54)
+        (name "VBUS" (effects (font (size 1.27 1.27))))
+        (number "2" (effects (font (size 1.27 1.27))))
+      )
+      (pin
+        power_in
+        line
+        (at -13.97 22.86 0)
+        (length 2.54)
+        (name "VBUS" (effects (font (size 1.27 1.27))))
+        (number "3" (effects (font (size 1.27 1.27))))
+      )
+      (pin
+        passive
+        line
+        (at -13.97 20.32 0)
+        (length 2.54)
+        (name "VAC1" (effects (font (size 1.27 1.27))))
+        (number "9" (effects (font (size 1.27 1.27))))
+      )
+      (pin
+        passive
+        line
+        (at -13.97 17.78 0)
+        (length 2.54)
+        (name "VAC2" (effects (font (size 1.27 1.27))))
+        (number "8" (effects (font (size 1.27 1.27))))
+      )
+      (pin
+        passive
+        line
+        (at -13.97 15.24 0)
+        (length 2.54)
+        (name "ACDRV1" (effects (font (size 1.27 1.27))))
+        (number "11" (effects (font (size 1.27 1.27))))
+      )
+      (pin
+        passive
+        line
+        (at -13.97 12.7 0)
+        (length 2.54)
+        (name "ACDRV2" (effects (font (size 1.27 1.27))))
+        (number "10" (effects (font (size 1.27 1.27))))
+      )
+      (pin
+        passive
+        line
+        (at -13.97 10.16 0)
+        (length 2.54)
+        (name "PMID" (effects (font (size 1.27 1.27))))
+        (number "29" (effects (font (size 1.27 1.27))))
+      )
+      (pin
+        bidirectional
+        line
+        (at -13.97 5.08 0)
+        (length 2.54)
+        (name "D+" (effects (font (size 1.27 1.27))))
+        (number "6" (effects (font (size 1.27 1.27))))
+      )
+      (pin
+        bidirectional
+        line
+        (at -13.97 2.54 0)
+        (length 2.54)
+        (name "D-" (effects (font (size 1.27 1.27))))
+        (number "7" (effects (font (size 1.27 1.27))))
+      )
+      (pin
+        input
+        line
+        (at -13.97 -2.54 0)
+        (length 2.54)
+        (name "ILIM_HIZ" (effects (font (size 1.27 1.27))))
+        (number "17" (effects (font (size 1.27 1.27))))
+      )
+      (pin
+        passive
+        line
+        (at -13.97 -5.08 0)
+        (length 2.54)
+        (name "PROG" (effects (font (size 1.27 1.27))))
+        (number "20" (effects (font (size 1.27 1.27))))
+      )
+      (pin
+        input
+        line
+        (at -13.97 -7.62 0)
+        (length 2.54)
+        (name "TS" (effects (font (size 1.27 1.27))))
+        (number "16" (effects (font (size 1.27 1.27))))
+      )
+      (pin
+        input
+        line
+        (at -13.97 -12.7 0)
+        (length 2.54)
+        (name "SCL" (effects (font (size 1.27 1.27))))
+        (number "14" (effects (font (size 1.27 1.27))))
+      )
+      (pin
+        bidirectional
+        line
+        (at -13.97 -15.24 0)
+        (length 2.54)
+        (name "SDA" (effects (font (size 1.27 1.27))))
+        (number "15" (effects (font (size 1.27 1.27))))
+      )
+      (pin
+        open_collector
+        line
+        (at -13.97 -17.78 0)
+        (length 2.54)
+        (name "~{INT}" (effects (font (size 1.27 1.27))))
+        (number "21" (effects (font (size 1.27 1.27))))
+      )
+      (pin
+        open_collector
+        line
+        (at -13.97 -20.32 0)
+        (length 2.54)
+        (name "STAT" (effects (font (size 1.27 1.27))))
+        (number "1" (effects (font (size 1.27 1.27))))
+      )
+      (pin
+        input
+        line
+        (at -13.97 -22.86 0)
+        (length 2.54)
+        (name "~{CE}" (effects (font (size 1.27 1.27))))
+        (number "13" (effects (font (size 1.27 1.27))))
+      )
+      (pin
+        input
+        line
+        (at -13.97 -25.4 0)
+        (length 2.54)
+        (name "~{QON}" (effects (font (size 1.27 1.27))))
+        (number "12" (effects (font (size 1.27 1.27))))
+      )
+      (pin
+        output
+        line
+        (at 13.97 25.4 180)
+        (length 2.54)
+        (name "SW1" (effects (font (size 1.27 1.27))))
+        (number "28" (effects (font (size 1.27 1.27))))
+      )
+      (pin
+        passive
+        line
+        (at 13.97 22.86 180)
+        (length 2.54)
+        (name "BTST1" (effects (font (size 1.27 1.27))))
+        (number "4" (effects (font (size 1.27 1.27))))
+      )
+      (pin
+        output
+        line
+        (at 13.97 20.32 180)
+        (length 2.54)
+        (name "SW2" (effects (font (size 1.27 1.27))))
+        (number "26" (effects (font (size 1.27 1.27))))
+      )
+      (pin
+        passive
+        line
+        (at 13.97 17.78 180)
+        (length 2.54)
+        (name "BTST2" (effects (font (size 1.27 1.27))))
+        (number "19" (effects (font (size 1.27 1.27))))
+      )
+      (pin
+        power_out
+        line
+        (at 13.97 12.7 180)
+        (length 2.54)
+        (name "REGN" (effects (font (size 1.27 1.27))))
+        (number "5" (effects (font (size 1.27 1.27))))
+      )
+      (pin
+        power_out
+        line
+        (at 13.97 7.62 180)
+        (length 2.54)
+        (name "SYS" (effects (font (size 1.27 1.27))))
+        (number "25" (effects (font (size 1.27 1.27))))
+      )
+      (pin
+        passive
+        line
+        (at 13.97 2.54 180)
+        (length 2.54)
+        (name "BAT" (effects (font (size 1.27 1.27))))
+        (number "22" (effects (font (size 1.27 1.27))))
+      )
+      (pin
+        passive
+        line
+        (at 13.97 0 180)
+        (length 2.54)
+        (name "BAT" (effects (font (size 1.27 1.27))))
+        (number "23" (effects (font (size 1.27 1.27))))
+      )
+      (pin
+        input
+        line
+        (at 13.97 -2.54 180)
+        (length 2.54)
+        (name "BATP" (effects (font (size 1.27 1.27))))
+        (number "18" (effects (font (size 1.27 1.27))))
+      )
+      (pin
+        output
+        line
+        (at 13.97 -5.08 180)
+        (length 2.54)
+        (name "SDRV" (effects (font (size 1.27 1.27))))
+        (number "24" (effects (font (size 1.27 1.27))))
+      )
+      (pin
+        power_in
+        line
+        (at 13.97 -25.4 180)
+        (length 2.54)
+        (name "GND" (effects (font (size 1.27 1.27))))
+        (number "27" (effects (font (size 1.27 1.27))))
+      )
+    )
+  )
+  (symbol
+    "TPS56637"
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "U" (at -7.62 11.43 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Value" "TPS56637" (at -7.62 -11.43 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+    (property
+      "Datasheet"
+      "https://www.ti.com/lit/ds/symlink/tps56637.pdf"
+      (at 0 0 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+    (property
+      "ki_description"
+      "4.5-28V 6A sync buck, VQFN-HR 10 (RPA). フットプリントは TI の Ultra Librarian から取得する"
+      (at 0 0 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+    (symbol
+      "TPS56637_0_1"
+      (rectangle
+        (start -7.62 10.16)
+        (end 7.62 -10.16)
+        (stroke (width 0.254) (type default))
+        (fill (type background))
+      )
+    )
+    (symbol
+      "TPS56637_1_1"
+      (pin
+        power_in
+        line
+        (at -10.16 7.62 0)
+        (length 2.54)
+        (name "VIN" (effects (font (size 1.27 1.27))))
+        (number "8" (effects (font (size 1.27 1.27))))
+      )
+      (pin
+        input
+        line
+        (at -10.16 2.54 0)
+        (length 2.54)
+        (name "EN" (effects (font (size 1.27 1.27))))
+        (number "1" (effects (font (size 1.27 1.27))))
+      )
+      (pin
+        input
+        line
+        (at -10.16 0 0)
+        (length 2.54)
+        (name "MODE" (effects (font (size 1.27 1.27))))
+        (number "10" (effects (font (size 1.27 1.27))))
+      )
+      (pin
+        power_in
+        line
+        (at -10.16 -5.08 0)
+        (length 2.54)
+        (name "AGND" (effects (font (size 1.27 1.27))))
+        (number "3" (effects (font (size 1.27 1.27))))
+      )
+      (pin
+        power_in
+        line
+        (at -10.16 -7.62 0)
+        (length 2.54)
+        (name "PGND" (effects (font (size 1.27 1.27))))
+        (number "9" (effects (font (size 1.27 1.27))))
+      )
+      (pin
+        passive
+        line
+        (at 10.16 7.62 180)
+        (length 2.54)
+        (name "BOOT" (effects (font (size 1.27 1.27))))
+        (number "7" (effects (font (size 1.27 1.27))))
+      )
+      (pin
+        output
+        line
+        (at 10.16 5.08 180)
+        (length 2.54)
+        (name "SW" (effects (font (size 1.27 1.27))))
+        (number "6" (effects (font (size 1.27 1.27))))
+      )
+      (pin
+        input
+        line
+        (at 10.16 0 180)
+        (length 2.54)
+        (name "FB" (effects (font (size 1.27 1.27))))
+        (number "2" (effects (font (size 1.27 1.27))))
+      )
+      (pin
+        open_collector
+        line
+        (at 10.16 -2.54 180)
+        (length 2.54)
+        (name "PG" (effects (font (size 1.27 1.27))))
+        (number "4" (effects (font (size 1.27 1.27))))
+      )
+      (pin
+        no_connect
+        line
+        (at 10.16 -7.62 180)
+        (length 2.54)
+        (name "NC" (effects (font (size 1.27 1.27))))
+        (number "5" (effects (font (size 1.27 1.27))))
+      )
+    )
+  )
+  (symbol
+    "TPS70933DBV"
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "U" (at -5.08 6.35 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property
+      "Value"
+      "TPS70933DBV"
+      (at -5.08 -6.35 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property
+      "Footprint"
+      "Package_TO_SOT_SMD:SOT-23-5"
+      (at 0 0 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+    (property
+      "Datasheet"
+      "https://www.ti.com/lit/ds/symlink/tps709.pdf"
+      (at 0 0 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+    (property
+      "ki_description"
+      "150mA 30V LDO, Iq 1uA, 3.3V, SOT-23-5 (DBV)"
+      (at 0 0 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+    (symbol
+      "TPS70933DBV_0_1"
+      (rectangle
+        (start -5.08 5.08)
+        (end 5.08 -5.08)
+        (stroke (width 0.254) (type default))
+        (fill (type background))
+      )
+    )
+    (symbol
+      "TPS70933DBV_1_1"
+      (pin
+        power_in
+        line
+        (at -7.62 2.54 0)
+        (length 2.54)
+        (name "IN" (effects (font (size 1.27 1.27))))
+        (number "1" (effects (font (size 1.27 1.27))))
+      )
+      (pin
+        input
+        line
+        (at -7.62 0 0)
+        (length 2.54)
+        (name "EN" (effects (font (size 1.27 1.27))))
+        (number "3" (effects (font (size 1.27 1.27))))
+      )
+      (pin
+        power_in
+        line
+        (at -7.62 -2.54 0)
+        (length 2.54)
+        (name "GND" (effects (font (size 1.27 1.27))))
+        (number "2" (effects (font (size 1.27 1.27))))
+      )
+      (pin
+        power_out
+        line
+        (at 7.62 2.54 180)
+        (length 2.54)
+        (name "OUT" (effects (font (size 1.27 1.27))))
+        (number "5" (effects (font (size 1.27 1.27))))
+      )
+      (pin
+        no_connect
+        line
+        (at 7.62 0 180)
+        (length 2.54)
+        (name "NC" (effects (font (size 1.27 1.27))))
+        (number "4" (effects (font (size 1.27 1.27))))
+      )
+    )
+  )
+  (symbol
+    "BQ34Z100-R2"
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "U" (at -8.89 16.51 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property
+      "Value"
+      "BQ34Z100-R2"
+      (at -8.89 -16.51 0)
+      (effects (font (size 1.27 1.27)) (justify left))
+    )
+    (property
+      "Footprint"
+      "Package_SO:TSSOP-14_4.4x5mm_P0.65mm"
+      (at 0 0 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+    (property
+      "Datasheet"
+      "https://www.ti.com/lit/ds/symlink/bq34z100-r2.pdf"
+      (at 0 0 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+    (property
+      "ki_description"
+      "Impedance Track gas gauge for 1-16S, TSSOP-14"
+      (at 0 0 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+    (symbol
+      "BQ34Z100-R2_0_1"
+      (rectangle
+        (start -8.89 15.24)
+        (end 8.89 -15.24)
+        (stroke (width 0.254) (type default))
+        (fill (type background))
+      )
+    )
+    (symbol
+      "BQ34Z100-R2_1_1"
+      (pin
+        power_in
+        line
+        (at -11.43 12.7 0)
+        (length 2.54)
+        (name "REGIN" (effects (font (size 1.27 1.27))))
+        (number "6" (effects (font (size 1.27 1.27))))
+      )
+      (pin
+        input
+        line
+        (at -11.43 10.16 0)
+        (length 2.54)
+        (name "CE" (effects (font (size 1.27 1.27))))
+        (number "5" (effects (font (size 1.27 1.27))))
+      )
+      (pin
+        power_out
+        line
+        (at -11.43 7.62 0)
+        (length 2.54)
+        (name "REG25" (effects (font (size 1.27 1.27))))
+        (number "7" (effects (font (size 1.27 1.27))))
+      )
+      (pin
+        input
+        line
+        (at -11.43 2.54 0)
+        (length 2.54)
+        (name "BAT" (effects (font (size 1.27 1.27))))
+        (number "4" (effects (font (size 1.27 1.27))))
+      )
+      (pin
+        input
+        line
+        (at -11.43 0 0)
+        (length 2.54)
+        (name "P6/TS" (effects (font (size 1.27 1.27))))
+        (number "11" (effects (font (size 1.27 1.27))))
+      )
+      (pin
+        input
+        line
+        (at -11.43 -5.08 0)
+        (length 2.54)
+        (name "SRP" (effects (font (size 1.27 1.27))))
+        (number "9" (effects (font (size 1.27 1.27))))
+      )
+      (pin
+        input
+        line
+        (at -11.43 -7.62 0)
+        (length 2.54)
+        (name "SRN" (effects (font (size 1.27 1.27))))
+        (number "10" (effects (font (size 1.27 1.27))))
+      )
+      (pin
+        power_in
+        line
+        (at -11.43 -12.7 0)
+        (length 2.54)
+        (name "VSS" (effects (font (size 1.27 1.27))))
+        (number "8" (effects (font (size 1.27 1.27))))
+      )
+      (pin
+        bidirectional
+        line
+        (at 11.43 12.7 180)
+        (length 2.54)
+        (name "P3/SDA" (effects (font (size 1.27 1.27))))
+        (number "14" (effects (font (size 1.27 1.27))))
+      )
+      (pin
+        input
+        line
+        (at 11.43 10.16 180)
+        (length 2.54)
+        (name "P4/SCL" (effects (font (size 1.27 1.27))))
+        (number "13" (effects (font (size 1.27 1.27))))
+      )
+      (pin
+        bidirectional
+        line
+        (at 11.43 7.62 180)
+        (length 2.54)
+        (name "P5/HDQ" (effects (font (size 1.27 1.27))))
+        (number "12" (effects (font (size 1.27 1.27))))
+      )
+      (pin
+        output
+        line
+        (at 11.43 2.54 180)
+        (length 2.54)
+        (name "VEN" (effects (font (size 1.27 1.27))))
+        (number "2" (effects (font (size 1.27 1.27))))
+      )
+      (pin
+        output
+        line
+        (at 11.43 0 180)
+        (length 2.54)
+        (name "P1" (effects (font (size 1.27 1.27))))
+        (number "3" (effects (font (size 1.27 1.27))))
+      )
+      (pin
+        output
+        line
+        (at 11.43 -2.54 180)
+        (length 2.54)
+        (name "P2" (effects (font (size 1.27 1.27))))
+        (number "1" (effects (font (size 1.27 1.27))))
+      )
+    )
+  )
+)
