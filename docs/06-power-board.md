@@ -45,7 +45,7 @@ flowchart LR
     CHG -- SYS --> LDO[TPS70933<br/>3.3V 常時] --> EC[RP2040 EC]
 
     EC -- I2C0 --> CHG
-    EC -- I2C0 --> PD
+    EC -- I2C1 --> PD
     EC -- EN --> B1 & B2
     EC -- PWR_BTN --> CMX2
     CMX2 -- 3V3 監視 --> EC
@@ -82,6 +82,8 @@ flowchart LR
 
 ## 3. 回路設計（暫定定数）
 
+回路図は KiCad のプロジェクト [pcb/power-board/](../pcb/power-board/) にある。本章の定数はその回路図と同じ。
+
 ### 3.1 USB-C / PD（STUSB4500）
 
 | 項目 | 設定 |
@@ -103,54 +105,64 @@ PDO は 5 V を含めて 3 つしか持てないため、15 V より対応する
 | ピン / 部品 | 設定 |
 |-------------|------|
 | PROG | 8.2 kΩ ±1 %（2S、750 kHz） |
-| インダクタ | 2.2 µH、Isat 8 A 以上、DCR 15 mΩ 以下（7 × 7 mm 級、高さ 4 mm 以下を探す） |
+| インダクタ | 2.2 µH（750 kHz では 2.2 µH しか使えない）、Isat 10 A 以上、高さ 4 mm 以下。候補は Coilcraft XAL6030-222（品番は要確認） |
 | VBUS / PMID / SYS / BAT コンデンサ | 2×10 µF（35 V）/ 3×10 µF（35 V）/ 5×10 µF（16 V）/ 2×10 µF（16 V）※データシートの試験条件に準拠 |
 | VAC1 / VAC2 | VBUS に短絡（単一入力構成） |
 | ILIM_HIZ | REGN に接続 |
-| TS | パック内の NTC 10 kΩ（B=3435）と REGN 分圧。JEITA の窓はデータシートの計算式で決める |
-| SDRV | Ship FET（N-ch、30 V、Rds(on) 5 mΩ 以下）を駆動。Rev A は 0 Ω でのバイパスも可能にしておく |
-| QON / CE / INT / STAT | EC に接続（STAT は充電 LED にも接続） |
-| D+ / D- | 未使用（Type-C は STUSB4500 で扱う） |
+| TS | パック内の NTC 10 kΩ（103AT、B=3435）。REGN から 5.23 kΩ、GND へ 30.1 kΩ（データシートの例の 5.24 k / 30.31 k に近い E96 値）。JEITA の窓は既定値 |
+| SDRV | Ship FET（CSD17577Q3A、N-ch 30 V）を駆動。**ソースを BAT ピン側、ドレインを電池側**にして、OFF のとき電池から本体への放電を止める。Rev A は 0 Ω（DNP）でバイパスできるようにし、その場合は SDRV に 1 nF（DNP）を付ける |
+| BATP | 電池側（Ship FET の外）から 100 Ω で接続 |
+| QON | **筐体の電源ボタンを直接つなぐ**（Ship モード中は EC も電源が切れているので、ボタンで直接解除する）。EC は N-FET 経由でボタンの状態を読み、別の N-FET で QON を引いてシステムの電源リセットができる |
+| CE / INT | EC に接続。CE は 10 kΩ でプルダウンし、EC が止まっていても充電は有効 |
+| STAT | 基板上の LED（評価用）。REGN から 2.2 kΩ |
+| D+ / D- | USB-C の D+ / D- につなぐ。PD に対応しない 5 V の充電器を BC1.2 で判定するため。EC が PD の契約に合わせて IINDPM を上書きする |
 
 ### 3.3 DC/DC
 
 | レール | IC | Vin | Vout | Iout | 備考 |
 |--------|-----|-----|------|------|------|
-| 5V_MAIN | TPS56637 | SYS 6.0〜9.0 V | 5.10 V | 6 A | EN は EC 制御（既定 OFF）。ケーブルでの電圧降下を考慮して 5.1 V にする |
-| 5V_DISP | TPS62933 | SYS | 5.00 V | 1 A（暫定） | EN は EC 制御（既定 OFF）。ヒンジを通るケーブルでの電圧降下は実測して、必要なら 5.1 V にする |
+| 5V_MAIN | TPS56637 | SYS 6.0〜9.0 V | 5.10 V | 6 A | EN は EC 制御（既定 OFF）。ケーブルでの電圧降下を考慮して 5.1 V にする。FB は 75.0 k / 10.0 k、L = 3.3 µH、出力 22 µF × 4、500 kHz、軽負荷は Eco-mode。PG を EC で監視する |
+| 5V_DISP | TPS62933 | SYS | 4.98 V | 1 A（暫定） | EN は EC 制御（既定 OFF）。FB は 52.3 k / 10.0 k、L = 6.8 µH、出力 22 µF × 2、RT 開放で 500 kHz、ソフトスタート 33 nF（約 5 ms）。ヒンジを通るケーブルでの電圧降下は実測して、必要なら 5.1 V にする |
 | 3V3_AON | TPS70933 | SYS | 3.30 V | 150 mA | 常時 ON |
 
-インダクタと補償の定数は TI WEBENCH で決める。
+定数は各データシートの推奨表（TPS56637 Table 4、TPS62933 Table 10-2）から決めた。
+
+**TPS56637 の入力電圧の下限**: 最小オフ時間（最大 300 ns）のため、500 kHz では最大デューティが約 85 % になる。6 A のときの電圧降下を含めると、5.1 V を保てるのは SYS が**約 6.3 V 以上**のとき。EC は 6.6 V でシャットダウンを要求する（§4）ので範囲内だが、電池の内部抵抗で大電流時に電圧が下がることを Rev A で確かめる。
 
 ### 3.4 EC（RP2040）GPIO 割り当て（案）
 
 | GPIO | 信号 | 方向 | 備考 |
 |------|------|------|------|
 | GP0 / GP1 | UART0 TX/RX | — | デバッグ用のテストパッド |
-| GP4 / GP5 | I2C0 SDA/SCL | — | BQ25798、STUSB4500（プルアップ 10 kΩ → 3V3_AON） |
+| GP2 / GP3 | I2C1 SDA/SCL | — | STUSB4500（プルアップ 10 kΩ → 3V3_AON）。STUSB4500 は VBUS がないと電源が切れて SDA/SCL を Low に引き込むので、BQ25798 とはバスを分ける |
+| GP4 / GP5 | I2C0 SDA/SCL | — | BQ25798（プルアップ 10 kΩ → 3V3_AON） |
 | GP6 | CHG_INT | in | BQ25798 INT（オープンドレイン、Dormant 解除に使う） |
 | GP7 | PD_ALERT | in | STUSB4500 ALERT |
 | GP8 | PD_ATTACH | in | STUSB4500 ATTACH（Dormant 解除に使う） |
-| GP9 | PWR_BTN_IN | in | 筐体の電源ボタン（Dormant 解除に使う） |
+| GP9 | PWR_BTN_SENSE | in | 筐体の電源ボタン。ボタンは BQ25798 の QON につながり、N-FET でレベルを変換して読む（押すと High）。Dormant 解除に使う |
 | GP10 | CMX2_PWRBTN | out (OD) | N-FET 経由で CMX2 の電源ボタン端子へ。OS にシャットダウンを要求する |
 | GP11 | PI_3V3_SENSE | in | CMX2 の 3.3 V を抵抗経由で監視。停止（halt）の検出に使う |
 | GP12 | EN_5V_MAIN | out | 10 kΩ でプルダウン |
 | GP13 | EN_5V_DISP | out | 10 kΩ でプルダウン |
 | GP14 | CHG_CE_N | out | BQ25798 CE |
-| GP15 | CHG_QON_N | out (OD) | Ship モードの解除 |
+| GP15 | CHG_QON_DRV | out | N-FET で QON を引く（システムの電源リセット）。Ship モードの解除は電源ボタンで行う |
 | GP16 / GP17 | LED_CHG / LED_PWR | out | — |
-| GP18 | USB_VBUS_DET | in | CMX2 側 USB の VBUS（分圧）。セルフパワー機器として必要 |
-| GP26 (ADC0) | VSYS_MON | ain | SYS の分圧。BQ25798 ADC のバックアップ |
+| GP18 | USB_VBUS_DET | in | CMX2 側 USB の VBUS（22 k / 33 k で分圧）。セルフパワー機器として必要 |
+| GP19 | PD_RESET | out | STUSB4500 の RESET（High でリセット。100 kΩ でプルダウン） |
+| GP20 | PG_5V_MAIN | in | TPS56637 の PG |
+| GP26 (ADC0) | VSYS_MON | ain | SYS の分圧（100 k / 33 k）。BQ25798 ADC のバックアップ |
 | GP27 (ADC1) | BOARD_NTC | ain | 基板温度 |
 | USB | D+ / D- | — | CMX2 内部 USB ヘッダの 0.5 A 側へ（2.0 A 側はキーボード基板、D-018）。Pi との通信と、Pi からのファームウェア更新に使う |
 | SWD | SWCLK / SWDIO | — | 書き込み用のパッド |
 
-使用数は 18 本で、RP2040（30 本）に十分な余裕がある。周辺回路は W25Q16JV（USON-8）、12 MHz 水晶、デカップリング（RP2040 ハードウェア設計ガイドに準拠）。
+使用数は 22 本で、RP2040（30 本）に余裕がある。周辺回路は W25Q16JV（SOIC-8）、12 MHz 水晶（ABM8-272-T3、15 pF、XOUT に 1 kΩ）、USB の 27 Ω、BOOTSEL ボタン、デカップリング（RP2040 ハードウェア設計ガイドに準拠）。
 
 ### 3.5 燃料計（BQ34Z100-R2）
 
-- パックの負極側にシャント 10 mΩ（1 %、2512）を入れる。
-- 電圧は分圧して BAT ピンへ入れる。REGIN はパック電圧から取る（データシートの外付け回路に従う）。
+- パックの負極側にシャント 10 mΩ（1 %、4 端子の WSK2512）を入れる。5.3 A で 53 mV（上限 ±125 mV）。SRP / SRN には 100 Ω と 100 nF のフィルタを入れる。
+- 電圧は 147 kΩ / 16.5 kΩ（0.1 %）で分圧して BAT ピンへ入れる（8.4 V で約 0.85 V）。データフラッシュの Voltage Divider は 8918 mV から較正する。分圧の電流は常時 約 51 µA 流れるが、PB-08 の範囲内なので VEN による切り替えは使わない。
+- REGIN（2.7〜4.5 V）は、電池側（Ship FET の外）から TPS70933（3.3 V、Iq 1 µA）で作る。EC の 3V3_AON と同じ部品。
+- 温度はパックの 2 本目の NTC を TS に入れる（J3 の 2 番）。
 - I2C は **CM5 の I2C1（GPIO2/3）に直結**し、EC のバスとは分ける（マルチマスタを避けるため）。
 - Linux 側は `bq27xxx_battery` ドライバを使う（デバイスツリーオーバーレイで `compatible = "ti,bq34z100"`）。
 - 初期設定（化学特性 ID、設計容量、セル数、分圧の較正）はデータフラッシュに書き込む。EV2400 があれば bqStudio で行える。
@@ -192,14 +204,16 @@ stateDiagram-v2
 | コネクタ | 相手 | ピン | 形式（案） |
 |----------|------|------|------------|
 | J1 USB-C | 外部 | VBUS ×4, GND ×4, CC1, CC2 | 16pin ミッドマウント（筐体の側面） |
-| J2 バッテリー | パック | PACK+ ×2, PACK− ×2 | JST-XH 互換、または Molex Micro-Fit（6 A 以上） |
-| J3 バッテリーセンス | パック | NTC, NTC_GND, (MID) | JST-PH 3pin |
-| J4 5V_MAIN | CMX2 GPIO | 5V ×2, GND ×2 | 2.54 mm ピッチ 2×2 ハウジングで pin 2/4/6/9 へ接続（または CMX2 の 5 V パッドへ直付け） |
-| J5 5V_DISP | DSI 変換基板（本体側） | 5V, GND | 変換基板からヒンジのケーブルを通って表示モジュールへ（05 の OI-09）。JST-SH 2pin 程度 |
+| J2 バッテリー | パック | PACK+ ×2, PACK− ×2 | Molex Micro-Fit 3.0 2×2 横向き（43045-0400、1 ピン 5 A）。高さが 5 mm を超えるので、Rev B で見直す |
+| J3 バッテリーセンス | パック | NTC（充電器）、NTC（燃料計）、GND | JST-PH 3pin 横向き。パックの NTC はセルの負極ではなく、この GND に戻す |
+| J4 5V_MAIN | CMX2 GPIO | 5V ×2, GND ×2 | Molex Micro-Fit 3.0 2×2 横向き。ケーブルの反対側は 2.54 mm ピッチのハウジングで 40pin の pin 2/4/6/9 へ |
+| J5 5V_DISP | DSI 変換基板（本体側） | 5V, GND | JST-PH 2pin 横向き（1 A を流すので SH ではなく PH）。変換基板からヒンジのケーブルを通って表示モジュールへ（05 の OI-09） |
 | J6 Pi 信号 | CMX2 | PWRBTN, 3V3_SENSE, GND, I2C1 SDA/SCL（燃料計） | JST-SH 6pin |
 | J7 USB | CMX2 内部 USB ヘッダ（0.5 A 側） | VBUS, D−, D+, GND | JST-PH 4pin（ピン順は CMX2 側に合わせる） |
 | J8 電源ボタン / LED | 筐体 | BTN, LED_CHG, LED_PWR, GND | JST-SH 4pin |
-| J9 SWD | 書き込み | SWCLK, SWDIO, GND, 3V3 | テストパッド（Tag-Connect 互換も検討） |
+| J9 SWD | 書き込み | 3V3, SWCLK, SWDIO, RUN, GND | 2.54 mm ピンヘッダ（DNP、手で付ける） |
+| J10 UART | デバッグ | TX, RX, GND | 2.54 mm ピンヘッダ（DNP） |
+| J11 I2C0 | デバッグ | 3V3, SDA, SCL, GND | 2.54 mm ピンヘッダ（DNP）。ロジックアナライザや外部の Pico をつなぐ |
 
 ## 6. 基板仕様（PCBway 発注想定）
 
