@@ -31,3 +31,11 @@
 ## 3D データ
 
 筐体の 3D データは [cad/](cad/README.md) にある（CadQuery のスクリプトから STEP / STL を生成する）。
+
+## 基板
+
+基板の KiCad プロジェクトは [pcb/](pcb/) にある。
+
+| ディレクトリ | 内容 |
+|--------------|------|
+| [pcb/power-board/](pcb/power-board/README.md) | 電源基板 Rev A の回路図（KiCad 7）と BOM |

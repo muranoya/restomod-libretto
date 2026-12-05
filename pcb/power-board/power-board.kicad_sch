@@ -1,0 +1,964 @@
+(kicad_sch
+  (version 20230121)
+  (generator eeschema)
+  (uuid 31a88bfd-bc4e-52b1-94e7-32a3c97b1708)
+  (paper "A4")
+  (title_block
+    (title "Power board Rev A (restomod-libretto)")
+    (date "2026-12-05")
+    (rev "A")
+    (company "restomod-libretto")
+  )
+  (lib_symbols
+    (symbol
+      "Connector:TestPoint"
+      (pin_numbers hide)
+      (pin_names (offset 0.762) hide)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "TP" (at 0 6.858 0) (effects (font (size 1.27 1.27))))
+      (property "Value" "TestPoint" (at 0 5.08 0) (effects (font (size 1.27 1.27))))
+      (property "Footprint" "" (at 5.08 0 0) (effects (font (size 1.27 1.27)) hide))
+      (property "Datasheet" "~" (at 5.08 0 0) (effects (font (size 1.27 1.27)) hide))
+      (property "ki_keywords" "test point tp" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+      (property "ki_description" "test point" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+      (property "ki_fp_filters" "Pin* Test*" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+      (symbol
+        "TestPoint_0_1"
+        (circle (center 0 3.302) (radius 0.762) (stroke (width 0) (type default)) (fill (type none)))
+      )
+      (symbol
+        "TestPoint_1_1"
+        (pin
+          passive
+          line
+          (at 0 0 90)
+          (length 2.54)
+          (name "1" (effects (font (size 1.27 1.27))))
+          (number "1" (effects (font (size 1.27 1.27))))
+        )
+      )
+    )
+    (symbol
+      "power:PWR_FLAG"
+      (power)
+      (pin_numbers hide)
+      (pin_names (offset 0) hide)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "#FLG" (at 0 1.905 0) (effects (font (size 1.27 1.27)) hide))
+      (property "Value" "PWR_FLAG" (at 0 3.81 0) (effects (font (size 1.27 1.27))))
+      (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+      (property "Datasheet" "~" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+      (property "ki_keywords" "flag power" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+      (property
+        "ki_description"
+        "Special symbol for telling ERC where power comes from"
+        (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide)
+      )
+      (symbol
+        "PWR_FLAG_0_0"
+        (pin
+          power_out
+          line
+          (at 0 0 90)
+          (length 0)
+          (name "pwr" (effects (font (size 1.27 1.27))))
+          (number "1" (effects (font (size 1.27 1.27))))
+        )
+      )
+      (symbol
+        "PWR_FLAG_0_1"
+        (polyline
+          (pts (xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27))
+          (stroke (width 0) (type default))
+          (fill (type none))
+        )
+      )
+    )
+  )
+  (sheet
+    (at 20 150)
+    (size 76.2 25.4)
+    (fields_autoplaced)
+    (stroke (width 0.1524) (type solid))
+    (fill (color 0 0 0 0.0000))
+    (uuid 8e83c112-8c74-5e55-9c98-7fda74f05002)
+    (property
+      "Sheetname"
+      "USB-C / PD"
+      (at 20 149.3 0)
+      (effects (font (size 1.27 1.27)) (justify left bottom))
+    )
+    (property
+      "Sheetfile"
+      "usb_pd.kicad_sch"
+      (at 20 176 0)
+      (effects (font (size 1.27 1.27)) (justify left top))
+    )
+    (instances (project "power-board" (path "/31a88bfd-bc4e-52b1-94e7-32a3c97b1708" (page "2"))))
+  )
+  (sheet
+    (at 115 150)
+    (size 76.2 25.4)
+    (fields_autoplaced)
+    (stroke (width 0.1524) (type solid))
+    (fill (color 0 0 0 0.0000))
+    (uuid 0b39b635-6fd6-59c9-a24c-e381c121eda6)
+    (property
+      "Sheetname"
+      "Charger"
+      (at 115 149.3 0)
+      (effects (font (size 1.27 1.27)) (justify left bottom))
+    )
+    (property
+      "Sheetfile"
+      "charger.kicad_sch"
+      (at 115 176 0)
+      (effects (font (size 1.27 1.27)) (justify left top))
+    )
+    (instances (project "power-board" (path "/31a88bfd-bc4e-52b1-94e7-32a3c97b1708" (page "3"))))
+  )
+  (sheet
+    (at 210 150)
+    (size 76.2 25.4)
+    (fields_autoplaced)
+    (stroke (width 0.1524) (type solid))
+    (fill (color 0 0 0 0.0000))
+    (uuid c9aa24e7-6903-541d-b4a6-b9a623cccf09)
+    (property
+      "Sheetname"
+      "Battery / Gauge"
+      (at 210 149.3 0)
+      (effects (font (size 1.27 1.27)) (justify left bottom))
+    )
+    (property
+      "Sheetfile"
+      "battery_gauge.kicad_sch"
+      (at 210 176 0)
+      (effects (font (size 1.27 1.27)) (justify left top))
+    )
+    (instances (project "power-board" (path "/31a88bfd-bc4e-52b1-94e7-32a3c97b1708" (page "4"))))
+  )
+  (sheet
+    (at 305 150)
+    (size 76.2 25.4)
+    (fields_autoplaced)
+    (stroke (width 0.1524) (type solid))
+    (fill (color 0 0 0 0.0000))
+    (uuid cc54e1c4-8085-5a39-b229-bbe5d0519f82)
+    (property
+      "Sheetname"
+      "Power rails"
+      (at 305 149.3 0)
+      (effects (font (size 1.27 1.27)) (justify left bottom))
+    )
+    (property
+      "Sheetfile"
+      "power_rails.kicad_sch"
+      (at 305 176 0)
+      (effects (font (size 1.27 1.27)) (justify left top))
+    )
+    (instances (project "power-board" (path "/31a88bfd-bc4e-52b1-94e7-32a3c97b1708" (page "5"))))
+  )
+  (sheet
+    (at 20 195)
+    (size 76.2 25.4)
+    (fields_autoplaced)
+    (stroke (width 0.1524) (type solid))
+    (fill (color 0 0 0 0.0000))
+    (uuid 783c7b4d-380a-538a-8d16-878866129c32)
+    (property "Sheetname" "EC" (at 20 194.3 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
+    (property
+      "Sheetfile"
+      "ec.kicad_sch"
+      (at 20 221 0)
+      (effects (font (size 1.27 1.27)) (justify left top))
+    )
+    (instances (project "power-board" (path "/31a88bfd-bc4e-52b1-94e7-32a3c97b1708" (page "6"))))
+  )
+  (symbol
+    (lib_id "Connector:TestPoint")
+    (at 17.78 35.56 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid c7672b93-7cdd-550f-acfb-a7cb263058f9)
+    (property "Reference" "TP1" (at 17.78 28.702 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "VBUS_C" (at 17.78 30.48 0) (effects (font (size 1.27 1.27))))
+    (property
+      "Footprint"
+      "TestPoint:TestPoint_Pad_D1.5mm"
+      (at 22.86 35.56 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+    (property "Datasheet" "~" (at 22.86 35.56 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid c2e16e0a-fd12-544a-955c-7e46c2091810))
+    (instances
+      (project "power-board" (path "/31a88bfd-bc4e-52b1-94e7-32a3c97b1708" (reference "TP1") (unit 1)))
+    )
+  )
+  (global_label
+    "VBUS_C"
+    (shape passive)
+    (at 17.78 35.56 270)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify right))
+    (uuid f2a8d30e-38fe-5248-a671-187c7ea86126)
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 17.78 35.56 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (symbol
+    (lib_id "Connector:TestPoint")
+    (at 35.56 35.56 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid 8fc48dcd-a6db-594e-916a-821b9823c625)
+    (property "Reference" "TP2" (at 35.56 28.702 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "CHG_VBUS" (at 35.56 30.48 0) (effects (font (size 1.27 1.27))))
+    (property
+      "Footprint"
+      "TestPoint:TestPoint_Pad_D1.5mm"
+      (at 40.64 35.56 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+    (property "Datasheet" "~" (at 40.64 35.56 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid 2e777e2f-8562-5243-8bee-c6fee12e52dc))
+    (instances
+      (project "power-board" (path "/31a88bfd-bc4e-52b1-94e7-32a3c97b1708" (reference "TP2") (unit 1)))
+    )
+  )
+  (global_label
+    "CHG_VBUS"
+    (shape passive)
+    (at 35.56 35.56 270)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify right))
+    (uuid 9592b4d8-9e27-5bfd-a486-0f87fee42181)
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 35.56 35.56 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (symbol
+    (lib_id "Connector:TestPoint")
+    (at 50.8 35.56 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid b2946110-b781-591d-a4bc-7728da6b02b6)
+    (property "Reference" "TP3" (at 50.8 28.702 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "PMID" (at 50.8 30.48 0) (effects (font (size 1.27 1.27))))
+    (property
+      "Footprint"
+      "TestPoint:TestPoint_Pad_D1.5mm"
+      (at 55.88 35.56 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+    (property "Datasheet" "~" (at 55.88 35.56 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid 4e9eda74-bfad-56d7-9c95-4a1c53d63af9))
+    (instances
+      (project "power-board" (path "/31a88bfd-bc4e-52b1-94e7-32a3c97b1708" (reference "TP3") (unit 1)))
+    )
+  )
+  (global_label
+    "PMID"
+    (shape passive)
+    (at 50.8 35.56 270)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify right))
+    (uuid a82559f3-ba39-58aa-ac11-d20c04ca4751)
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 50.8 35.56 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (symbol
+    (lib_id "Connector:TestPoint")
+    (at 68.58 35.56 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid 06c93353-6562-52ff-86a9-061cff3c24e5)
+    (property "Reference" "TP4" (at 68.58 28.702 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "SYS" (at 68.58 30.48 0) (effects (font (size 1.27 1.27))))
+    (property
+      "Footprint"
+      "TestPoint:TestPoint_Pad_D1.5mm"
+      (at 73.66 35.56 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+    (property "Datasheet" "~" (at 73.66 35.56 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid 4bb3dc7a-f88d-5382-a405-e5b0ce02c83e))
+    (instances
+      (project "power-board" (path "/31a88bfd-bc4e-52b1-94e7-32a3c97b1708" (reference "TP4") (unit 1)))
+    )
+  )
+  (global_label
+    "SYS"
+    (shape passive)
+    (at 68.58 35.56 270)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify right))
+    (uuid de4dc6a8-2360-5d20-a69b-9ab191e9b110)
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 68.58 35.56 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (symbol
+    (lib_id "Connector:TestPoint")
+    (at 86.36 35.56 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid 1a2ad7cc-1382-5f42-af2c-0fad5ec56ab6)
+    (property "Reference" "TP5" (at 86.36 28.702 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "CHG_BAT" (at 86.36 30.48 0) (effects (font (size 1.27 1.27))))
+    (property
+      "Footprint"
+      "TestPoint:TestPoint_Pad_D1.5mm"
+      (at 91.44 35.56 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+    (property "Datasheet" "~" (at 91.44 35.56 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid 83bd41e9-6bc1-583e-907a-c2cb89a39bdb))
+    (instances
+      (project "power-board" (path "/31a88bfd-bc4e-52b1-94e7-32a3c97b1708" (reference "TP5") (unit 1)))
+    )
+  )
+  (global_label
+    "CHG_BAT"
+    (shape passive)
+    (at 86.36 35.56 270)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify right))
+    (uuid 02a36ed8-92b9-51d3-9c78-06c60d046bc1)
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 86.36 35.56 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (symbol
+    (lib_id "Connector:TestPoint")
+    (at 104.14 35.56 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid 22d5fac6-c040-5f71-8626-e2b27511dafa)
+    (property "Reference" "TP6" (at 104.14 28.702 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "PACK_P" (at 104.14 30.48 0) (effects (font (size 1.27 1.27))))
+    (property
+      "Footprint"
+      "TestPoint:TestPoint_Pad_D1.5mm"
+      (at 109.22 35.56 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+    (property "Datasheet" "~" (at 109.22 35.56 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid 64c8c31d-040d-58fe-9664-c9fe7a533c2a))
+    (instances
+      (project "power-board" (path "/31a88bfd-bc4e-52b1-94e7-32a3c97b1708" (reference "TP6") (unit 1)))
+    )
+  )
+  (global_label
+    "PACK_P"
+    (shape passive)
+    (at 104.14 35.56 270)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify right))
+    (uuid 3f9a6f50-30f7-5719-a8ce-2cb31e0528d7)
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 104.14 35.56 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (symbol
+    (lib_id "Connector:TestPoint")
+    (at 119.38 35.56 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid 0ad1154b-8a86-574a-8ae1-4582dd59f0a1)
+    (property "Reference" "TP7" (at 119.38 28.702 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "REGN" (at 119.38 30.48 0) (effects (font (size 1.27 1.27))))
+    (property
+      "Footprint"
+      "TestPoint:TestPoint_Pad_D1.5mm"
+      (at 124.46 35.56 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+    (property "Datasheet" "~" (at 124.46 35.56 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid a76c71da-1796-5232-affe-9f70390067a9))
+    (instances
+      (project "power-board" (path "/31a88bfd-bc4e-52b1-94e7-32a3c97b1708" (reference "TP7") (unit 1)))
+    )
+  )
+  (global_label
+    "REGN"
+    (shape passive)
+    (at 119.38 35.56 270)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify right))
+    (uuid e2405963-ab7e-56b8-afac-267ffa92b58a)
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 119.38 35.56 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (symbol
+    (lib_id "Connector:TestPoint")
+    (at 137.16 35.56 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid 045e219e-6b29-58b9-9763-9e7a930a0fdd)
+    (property "Reference" "TP8" (at 137.16 28.702 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "5V_MAIN" (at 137.16 30.48 0) (effects (font (size 1.27 1.27))))
+    (property
+      "Footprint"
+      "TestPoint:TestPoint_Pad_D1.5mm"
+      (at 142.24 35.56 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+    (property "Datasheet" "~" (at 142.24 35.56 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid 02398023-55a8-58a1-8c08-e1f3c91b6727))
+    (instances
+      (project "power-board" (path "/31a88bfd-bc4e-52b1-94e7-32a3c97b1708" (reference "TP8") (unit 1)))
+    )
+  )
+  (global_label
+    "5V_MAIN"
+    (shape passive)
+    (at 137.16 35.56 270)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify right))
+    (uuid bd3a636c-ca81-55aa-89cb-e581c7a347d5)
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 137.16 35.56 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (symbol
+    (lib_id "Connector:TestPoint")
+    (at 154.94 35.56 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid ebb0193d-c0fe-5527-9826-0da2aafb2905)
+    (property "Reference" "TP9" (at 154.94 28.702 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "5V_DISP" (at 154.94 30.48 0) (effects (font (size 1.27 1.27))))
+    (property
+      "Footprint"
+      "TestPoint:TestPoint_Pad_D1.5mm"
+      (at 160.02 35.56 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+    (property "Datasheet" "~" (at 160.02 35.56 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid 1b797edf-b769-58f5-82cb-0b56e8a1639e))
+    (instances
+      (project "power-board" (path "/31a88bfd-bc4e-52b1-94e7-32a3c97b1708" (reference "TP9") (unit 1)))
+    )
+  )
+  (global_label
+    "5V_DISP"
+    (shape passive)
+    (at 154.94 35.56 270)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify right))
+    (uuid cc35ff29-8639-5ab2-85b8-ac9f91ba52ab)
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 154.94 35.56 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (symbol
+    (lib_id "Connector:TestPoint")
+    (at 170.18 35.56 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid 35c71a27-84a9-57be-b3b3-6a8dbe5ded15)
+    (property "Reference" "TP10" (at 170.18 28.702 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "3V3_AON" (at 170.18 30.48 0) (effects (font (size 1.27 1.27))))
+    (property
+      "Footprint"
+      "TestPoint:TestPoint_Pad_D1.5mm"
+      (at 175.26 35.56 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+    (property "Datasheet" "~" (at 175.26 35.56 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid 838477b8-5ea0-5753-bf11-f75b3ea6208b))
+    (instances
+      (project "power-board" (path "/31a88bfd-bc4e-52b1-94e7-32a3c97b1708" (reference "TP10") (unit 1)))
+    )
+  )
+  (global_label
+    "3V3_AON"
+    (shape passive)
+    (at 170.18 35.56 270)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify right))
+    (uuid 9566c67e-fe65-5ad7-804e-7b0ec151d3a0)
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 170.18 35.56 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (symbol
+    (lib_id "Connector:TestPoint")
+    (at 187.96 35.56 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid 40274d3d-e292-50aa-8483-52db20655410)
+    (property "Reference" "TP11" (at 187.96 28.702 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "GAUGE_3V3" (at 187.96 30.48 0) (effects (font (size 1.27 1.27))))
+    (property
+      "Footprint"
+      "TestPoint:TestPoint_Pad_D1.5mm"
+      (at 193.04 35.56 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+    (property "Datasheet" "~" (at 193.04 35.56 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid a011c056-fe93-5346-9b6c-a8b07854ccff))
+    (instances
+      (project "power-board" (path "/31a88bfd-bc4e-52b1-94e7-32a3c97b1708" (reference "TP11") (unit 1)))
+    )
+  )
+  (global_label
+    "GAUGE_3V3"
+    (shape passive)
+    (at 187.96 35.56 270)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify right))
+    (uuid c5f4c674-e985-5ab2-8fbf-7ee340c42ba2)
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 187.96 35.56 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (symbol
+    (lib_id "Connector:TestPoint")
+    (at 205.74 35.56 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid 63a08da7-9d84-52cc-8536-3d9c9a84889c)
+    (property "Reference" "TP12" (at 205.74 28.702 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "GND" (at 205.74 30.48 0) (effects (font (size 1.27 1.27))))
+    (property
+      "Footprint"
+      "TestPoint:TestPoint_Pad_D1.5mm"
+      (at 210.82 35.56 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+    (property "Datasheet" "~" (at 210.82 35.56 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid c55cd494-f378-5596-85ad-0b6219e2ef57))
+    (instances
+      (project "power-board" (path "/31a88bfd-bc4e-52b1-94e7-32a3c97b1708" (reference "TP12") (unit 1)))
+    )
+  )
+  (global_label
+    "GND"
+    (shape passive)
+    (at 205.74 35.56 270)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify right))
+    (uuid a1e9b14d-b8f0-5270-941e-03dac511d6f1)
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 205.74 35.56 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (symbol
+    (lib_id "Connector:TestPoint")
+    (at 223.52 35.56 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid d5f30295-dc74-59b8-9600-fb910bffa1fa)
+    (property "Reference" "TP13" (at 223.52 28.702 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "GND" (at 223.52 30.48 0) (effects (font (size 1.27 1.27))))
+    (property
+      "Footprint"
+      "TestPoint:TestPoint_Pad_D1.5mm"
+      (at 228.6 35.56 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+    (property "Datasheet" "~" (at 228.6 35.56 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid a5a60d3b-56a4-50e2-87df-cff3f4baf4d1))
+    (instances
+      (project "power-board" (path "/31a88bfd-bc4e-52b1-94e7-32a3c97b1708" (reference "TP13") (unit 1)))
+    )
+  )
+  (global_label
+    "GND"
+    (shape passive)
+    (at 223.52 35.56 270)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify right))
+    (uuid 7913c7cf-99c1-5151-9d08-1bd00cf9f9a9)
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 223.52 35.56 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (symbol
+    (lib_id "Connector:TestPoint")
+    (at 238.76 35.56 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid 98883dd1-f567-525f-9057-82ed28020504)
+    (property "Reference" "TP14" (at 238.76 28.702 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "GND" (at 238.76 30.48 0) (effects (font (size 1.27 1.27))))
+    (property
+      "Footprint"
+      "TestPoint:TestPoint_Pad_D1.5mm"
+      (at 243.84 35.56 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+    (property "Datasheet" "~" (at 243.84 35.56 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid afa7f2b3-03f6-5846-afd3-5e9879e5bfe9))
+    (instances
+      (project "power-board" (path "/31a88bfd-bc4e-52b1-94e7-32a3c97b1708" (reference "TP14") (unit 1)))
+    )
+  )
+  (global_label
+    "GND"
+    (shape passive)
+    (at 238.76 35.56 270)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify right))
+    (uuid 9d3f6006-8c3b-5062-a6ff-3d43c860abbe)
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 238.76 35.56 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (symbol
+    (lib_id "power:PWR_FLAG")
+    (at 256.54 35.56 0)
+    (unit 1)
+    (in_bom no)
+    (on_board no)
+    (dnp no)
+    (uuid 9fddff4c-7c2a-5d6a-8171-0f03572ac484)
+    (property "Reference" "#FLG01" (at 256.54 33.655 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Value" "PWR_FLAG" (at 256.54 31.75 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at 256.54 35.56 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "~" (at 256.54 35.56 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid cd58d77d-d9d2-59e2-bfc1-4f10009ae8c8))
+    (instances
+      (project
+        "power-board"
+        (path "/31a88bfd-bc4e-52b1-94e7-32a3c97b1708" (reference "#FLG01") (unit 1))
+      )
+    )
+  )
+  (global_label
+    "GND"
+    (shape passive)
+    (at 256.54 35.56 270)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify right))
+    (uuid bb9ee13a-219e-5b53-9364-86157c2a88d4)
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 256.54 35.56 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (symbol
+    (lib_id "power:PWR_FLAG")
+    (at 17.78 60.96 0)
+    (unit 1)
+    (in_bom no)
+    (on_board no)
+    (dnp no)
+    (uuid 046fc234-b65b-50cf-bc27-0225c9954ae1)
+    (property "Reference" "#FLG02" (at 17.78 59.055 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Value" "PWR_FLAG" (at 17.78 57.15 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at 17.78 60.96 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "~" (at 17.78 60.96 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid b1d561cd-3a8c-51bc-8979-744bdfb2f01d))
+    (instances
+      (project
+        "power-board"
+        (path "/31a88bfd-bc4e-52b1-94e7-32a3c97b1708" (reference "#FLG02") (unit 1))
+      )
+    )
+  )
+  (global_label
+    "VBUS_C"
+    (shape passive)
+    (at 17.78 60.96 270)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify right))
+    (uuid 2876726e-59ba-5712-a54d-6bcb1a592ece)
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 17.78 60.96 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (symbol
+    (lib_id "power:PWR_FLAG")
+    (at 35.56 60.96 0)
+    (unit 1)
+    (in_bom no)
+    (on_board no)
+    (dnp no)
+    (uuid dd2a1fbb-893a-5dd1-ac74-d1ed757a1463)
+    (property "Reference" "#FLG03" (at 35.56 59.055 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Value" "PWR_FLAG" (at 35.56 57.15 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at 35.56 60.96 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "~" (at 35.56 60.96 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid 48683137-3c65-56c2-825d-27e1bb56e964))
+    (instances
+      (project
+        "power-board"
+        (path "/31a88bfd-bc4e-52b1-94e7-32a3c97b1708" (reference "#FLG03") (unit 1))
+      )
+    )
+  )
+  (global_label
+    "CHG_VBUS"
+    (shape passive)
+    (at 35.56 60.96 270)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify right))
+    (uuid 2ca16d02-11d2-5bd2-ac80-7a1bf64b765c)
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 35.56 60.96 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (symbol
+    (lib_id "power:PWR_FLAG")
+    (at 50.8 60.96 0)
+    (unit 1)
+    (in_bom no)
+    (on_board no)
+    (dnp no)
+    (uuid 867d7d9b-248f-55b6-b510-5bddd986b17b)
+    (property "Reference" "#FLG04" (at 50.8 59.055 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Value" "PWR_FLAG" (at 50.8 57.15 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at 50.8 60.96 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "~" (at 50.8 60.96 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid 1cb1dc24-7d5a-5b5b-80dc-78aec3cdd42a))
+    (instances
+      (project
+        "power-board"
+        (path "/31a88bfd-bc4e-52b1-94e7-32a3c97b1708" (reference "#FLG04") (unit 1))
+      )
+    )
+  )
+  (global_label
+    "SYS_DISP"
+    (shape passive)
+    (at 50.8 60.96 270)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify right))
+    (uuid 02b847df-6ae8-54a4-b5f8-f3a2b7a45132)
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 50.8 60.96 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (symbol
+    (lib_id "power:PWR_FLAG")
+    (at 68.58 60.96 0)
+    (unit 1)
+    (in_bom no)
+    (on_board no)
+    (dnp no)
+    (uuid 3f6b8ba1-11a4-5f71-a5e4-8823960d654f)
+    (property "Reference" "#FLG05" (at 68.58 59.055 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Value" "PWR_FLAG" (at 68.58 57.15 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at 68.58 60.96 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "~" (at 68.58 60.96 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid 79ffbe11-c87a-5fa4-927e-cd351bba7bb5))
+    (instances
+      (project
+        "power-board"
+        (path "/31a88bfd-bc4e-52b1-94e7-32a3c97b1708" (reference "#FLG05") (unit 1))
+      )
+    )
+  )
+  (global_label
+    "SYS_LDO"
+    (shape passive)
+    (at 68.58 60.96 270)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify right))
+    (uuid de3c6282-a23b-5cdd-9dc5-14466e4ae6a0)
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 68.58 60.96 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (symbol
+    (lib_id "power:PWR_FLAG")
+    (at 86.36 60.96 0)
+    (unit 1)
+    (in_bom no)
+    (on_board no)
+    (dnp no)
+    (uuid 93273c26-ee3d-5bf0-9453-19a335f75cad)
+    (property "Reference" "#FLG06" (at 86.36 59.055 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Value" "PWR_FLAG" (at 86.36 57.15 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at 86.36 60.96 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "~" (at 86.36 60.96 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid 64ac3de3-793a-5b20-921c-a1d979434867))
+    (instances
+      (project
+        "power-board"
+        (path "/31a88bfd-bc4e-52b1-94e7-32a3c97b1708" (reference "#FLG06") (unit 1))
+      )
+    )
+  )
+  (global_label
+    "PACK_P"
+    (shape passive)
+    (at 86.36 60.96 270)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify right))
+    (uuid 665c1649-35b5-5460-bbbd-9cc5050560d0)
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 86.36 60.96 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (symbol
+    (lib_id "power:PWR_FLAG")
+    (at 104.14 60.96 0)
+    (unit 1)
+    (in_bom no)
+    (on_board no)
+    (dnp no)
+    (uuid 1adf04b6-10e4-5597-98b9-b0d67bf1fd51)
+    (property "Reference" "#FLG07" (at 104.14 59.055 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Value" "PWR_FLAG" (at 104.14 57.15 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at 104.14 60.96 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "~" (at 104.14 60.96 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid 53d0fbc3-1559-5a2f-879b-00025f38f793))
+    (instances
+      (project
+        "power-board"
+        (path "/31a88bfd-bc4e-52b1-94e7-32a3c97b1708" (reference "#FLG07") (unit 1))
+      )
+    )
+  )
+  (global_label
+    "5V_MAIN"
+    (shape passive)
+    (at 104.14 60.96 270)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify right))
+    (uuid 7d466e67-6230-591c-abec-3e6f20805846)
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 104.14 60.96 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (symbol
+    (lib_id "power:PWR_FLAG")
+    (at 119.38 60.96 0)
+    (unit 1)
+    (in_bom no)
+    (on_board no)
+    (dnp no)
+    (uuid a0931f79-da9d-5e81-b79e-774c8046aa84)
+    (property "Reference" "#FLG08" (at 119.38 59.055 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Value" "PWR_FLAG" (at 119.38 57.15 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at 119.38 60.96 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "~" (at 119.38 60.96 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid 644db00b-6145-5669-92ed-e102f07fb4bf))
+    (instances
+      (project
+        "power-board"
+        (path "/31a88bfd-bc4e-52b1-94e7-32a3c97b1708" (reference "#FLG08") (unit 1))
+      )
+    )
+  )
+  (global_label
+    "5V_DISP"
+    (shape passive)
+    (at 119.38 60.96 270)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify right))
+    (uuid bdda27b8-c859-590f-8da0-f6bb9cca829c)
+    (property
+      "Intersheetrefs"
+      "${INTERSHEET_REFS}"
+      (at 119.38 60.96 0)
+      (effects (font (size 1.27 1.27)) hide)
+    )
+  )
+  (text
+    "Power board Rev A. Each block is on its own sheet; nets connect through global labels.\nGenerated by tools/gen_schematic.py from tools/design.py."
+    (at 15 180 0)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid 79448568-7683-5935-b102-5a8a8c203151)
+  )
+  (sheet_instances (path "/" (page "1")))
+)
